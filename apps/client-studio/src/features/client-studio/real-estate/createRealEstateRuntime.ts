@@ -1,4 +1,5 @@
 import type { HousePackage, Room } from "@embed-engine/object-house";
+import type { ExperienceHeroCopy } from "@embed-engine/model";
 import {
   createDecisionSessionRuntime,
   createSystemClock,
@@ -6,12 +7,24 @@ import {
 
 import type { RealEstateContext } from "./catalog";
 
-export function createRealEstateHousePackage({
+export function realEstateHeroCopy({
   concept,
   house,
   location,
-  plot,
-}: RealEstateContext): HousePackage {
+}: RealEstateContext): ExperienceHeroCopy {
+  return {
+    eyebrow: location.title,
+    headline: concept.title,
+    metrics: [
+      { value: house.layout, label: "Dispozice" },
+      { value: house.kind, label: "Typ domu" },
+      { value: "Realizováno", label: "Stav lokality" },
+    ],
+  };
+}
+
+export function createRealEstateHousePackage(entry: RealEstateContext): HousePackage {
+  const { concept, house, location, plot } = entry;
   const rooms = new Map<string, Room>();
   const interiors: HousePackage["media"] = house.tour.interiors.map(
     (image, index) => {
@@ -54,18 +67,7 @@ export function createRealEstateHousePackage({
       ...interiors,
     ],
     rooms: [...rooms.values()],
-    heroCopy: {
-      eyebrow: location.title,
-      headline: concept.title,
-      metrics: [
-        { value: house.layout, label: "Dispozice" },
-        { value: house.kind, label: "Typ domu" },
-        {
-          value: "Realizováno",
-          label: "Stav lokality",
-        },
-      ],
-    },
+    heroCopy: realEstateHeroCopy(entry),
   };
 }
 

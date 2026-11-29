@@ -2,6 +2,8 @@
 
 Client Studio se otevře existujícím `Embed.mount` v režimu `inline` nebo `standalone` s `presentation: "real_estate"` a `realEstateConceptId`. Katalog váže dům, lokalitu a pozemek; neznámé a rozpracované koncepty se nemontují. Přechod mezi koncepty v embedu a kontakt odkazují na veřejné stránky DSE. Historická ukázka používá místní rozhodovací relaci a zachycení zájmu předává DSE, aby nevznikaly poptávky přiřazené k jinému domu v Sales Studiu.
 
+Hlavní ukázka Dům 002 je navázaná na publikovaný `DSE_BUNGALOV_4KK_HOUSE_ID` z projektu Domy s energií. Používá stávající prohlídku, interaktivní půdorys a rozhodovací runtime Client Studia. Archivní média lokality jsou samostatná vrstva pro pozemek a HERO. Dům 001 je doplňková historická ukázka.
+
 - Archivní tisk veřejné stránky Domy s energií „Ostrava, Krásné Pole : L02“ z 24. 9. 2026 dokládá obě vazby v ulici Podhájčí, prodaný stav, typy domů a vybavenost okolí. Z jeho galerie pochází exteriér domu 001 a společná vizualizace osazení z výšky. Adresy DSE odpovídají dříve prohlédnutým archivním stránkám zaznamenaným v `V3-1-SCOPE-AND-EVIDENCE.md` výstupu CONIS START.
 - Dům 001: záběry osazení a místností pocházejí z 68s archivní upoutávky DSE „Krásné Pole 001“ (31, 39, 50, 55 a 59 s). Uvádíme je jako vizualizace. Balíček `patrovy-5kk` obsahuje zástupný půdorys, který v ukázce nepoužíváme.
 - Dům 002: exteriér, interiérové vizualizace a oba pohledy na dispozici pocházejí z lokálního tisku původní veřejné stránky Domy s energií „Dům 002 / Bungalov“ z 19. 8. 2026. Tentýž archiv uvádí výměru pozemku 1 015 m² a polohu domu podél uliční čáry. Zákres osazení vychází z již použitého snímku CONIS START `krasne-pole-osazeni.jpg` původně publikovaného na DSE.

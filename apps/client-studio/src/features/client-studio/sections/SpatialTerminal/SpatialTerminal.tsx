@@ -32,7 +32,9 @@ export function SpatialTerminal() {
     >
       <MediaExplorer />
       <RoomIndex />
-      {realEstate === null ? <FloorPlanExplorer /> : <RealEstateTourDetails />}
+      {realEstate !== null && realEstate.house.clientStudioHouseId === undefined
+        ? <RealEstateTourDetails />
+        : <FloorPlanExplorer />}
     </div>
   );
 }

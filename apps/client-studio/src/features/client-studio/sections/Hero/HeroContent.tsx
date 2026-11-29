@@ -4,6 +4,8 @@ import {
 } from '@embed-engine/core';
 import { colors } from '@embed-engine/design-tokens';
 import { HeroCTA } from './HeroCTA';
+import { useRealEstateConcept } from '../../real-estate/RealEstateContext';
+import { realEstateHeroCopy } from '../../real-estate/createRealEstateRuntime';
 import { useDecisionSessionRuntime } from '../../runtime/DecisionSessionRuntimeProvider';
 
 const DEFAULT_HERO_COPY = {
@@ -27,7 +29,10 @@ const HERO_CONTENT_BOTTOM_VEIL_STYLE = {
  */
 export function HeroContent() {
   const { experience } = useDecisionSessionRuntime();
-  const heroCopy = experience.context.hero.copy ?? DEFAULT_HERO_COPY;
+  const realEstate = useRealEstateConcept();
+  const heroCopy = realEstate === null
+    ? experience.context.hero.copy ?? DEFAULT_HERO_COPY
+    : realEstateHeroCopy(realEstate);
   const heroEyebrow = realizeCustomerFacingHouseIdentityText(
     heroCopy.eyebrow,
   );

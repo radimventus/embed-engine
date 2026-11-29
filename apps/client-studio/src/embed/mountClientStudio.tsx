@@ -88,7 +88,9 @@ export function mountClientStudio(
   if (presentation === 'real_estate' && realEstateConcept === null) {
     throw new Error('Embed: real_estate requires a configured concept ID.');
   }
-  const houseId = realEstateConcept?.house.id ?? resolveMountHouseId(objectId);
+  const houseId = realEstateConcept?.house.clientStudioHouseId
+    ?? realEstateConcept?.house.id
+    ?? resolveMountHouseId(objectId);
   const initialLandingOffsetPx = resolveInitialLandingOffsetPx(target);
 
   setPresentationAssetBase(assetBase);

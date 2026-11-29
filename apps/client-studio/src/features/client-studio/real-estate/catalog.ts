@@ -1,3 +1,5 @@
+import { DSE_BUNGALOV_4KK_HOUSE_ID } from '@embed-engine/platform-access';
+
 export interface RealEstateImage {
   readonly src: string;
   readonly alt: string;
@@ -13,6 +15,8 @@ export interface RealEstateImage {
 
 export interface RealEstateHouse {
   readonly id: string;
+  /** Shared published Client Studio house, when the real-estate archive matches it. */
+  readonly clientStudioHouseId?: string;
   readonly title: string;
   readonly kind: string;
   readonly layout: string;
@@ -115,6 +119,7 @@ const house001: RealEstateHouse = {
 
 const house002: RealEstateHouse = {
   id: 'dum-002',
+  clientStudioHouseId: DSE_BUNGALOV_4KK_HOUSE_ID,
   title: 'Dům 002',
   kind: 'Bungalov',
   layout: '4+kk',

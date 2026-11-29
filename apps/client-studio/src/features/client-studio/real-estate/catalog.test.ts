@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
+import {
+  DSE_BUNGALOV_4KK_HOUSE_ID,
+  resolveCanonicalRuntimeBinding,
+} from '@embed-engine/platform-access';
 import { realEstateConcepts, resolveRealEstateConcept } from './catalog';
 
 test('L02 connects two distinct historical concepts to their respective houses and plots', () => {
@@ -12,6 +16,15 @@ test('L02 connects two distinct historical concepts to their respective houses a
   assert.equal(second.location, first.location);
   assert.equal(first.house.layout, '5+kk');
   assert.equal(second.house.layout, '4+kk');
+  assert.equal(first.house.clientStudioHouseId, undefined);
+  assert.equal(second.house.clientStudioHouseId, DSE_BUNGALOV_4KK_HOUSE_ID);
+  const published = resolveCanonicalRuntimeBinding({
+    explicitProjectId: second.house.clientStudioHouseId,
+    fallbackToFirstPublished: false,
+  });
+  assert.equal(published.runtimeHouseId, DSE_BUNGALOV_4KK_HOUSE_ID);
+  assert.equal(published.runtimeProjectId, 'project-domy-s-energii');
+  assert.equal(published.packagePublicRoot, '/house-packages/bungalov-4kk');
   assert.notEqual(first.plot.id, second.plot.id);
   assert.notEqual(first.concept.publicUrl, second.concept.publicUrl);
   assert.equal(first.plot.areaM2, undefined);

@@ -27,6 +27,7 @@ import {
 import { RUNTIME_HOUSE_PACKAGE_SOURCE } from '@embed-engine/object-house/builder-package';
 import {
   durableCompanyContact,
+  resolveCanonicalRuntimeBinding,
   resolveWorkspaceHouseBinding,
   resolveCanonicalKnowledgeHouseId,
 } from '@embed-engine/platform-access';
@@ -68,7 +69,18 @@ import {
 } from './synchronizedExperience';
 
 /** CAP-PLAT-02c.1a/1b — Runtime Binding: Session/URL IDs → CPL. */
-function resolveRuntimeBinding() {
+function resolveRuntimeBinding(realEstateDemo: boolean, realEstateHouseId?: string) {
+  if (realEstateDemo) {
+    return {
+      workspaceBinding: null,
+      canonicalBinding: realEstateHouseId === undefined
+        ? null
+        : resolveCanonicalRuntimeBinding({
+            explicitProjectId: realEstateHouseId,
+            fallbackToFirstPublished: false,
+          }),
+    };
+  }
   const candidates = readClientBindCandidates();
   const canonicalBinding = resolveClientRuntimeBindingFromCandidates(candidates);
   const projectId =
@@ -226,6 +238,7 @@ type DecisionSessionRuntimeProviderProps = {
    */
   readonly runtime?: DecisionSessionRuntime;
   readonly realEstateDemo?: boolean;
+  readonly realEstateHouseId?: string;
 };
 
 /**
@@ -259,6 +272,7 @@ export function DecisionSessionRuntimeProvider({
   children,
   runtime: injectedRuntime,
   realEstateDemo = false,
+  realEstateHouseId,
 }: DecisionSessionRuntimeProviderProps) {
   const runtimeRef = useRef<DecisionSessionRuntime | null>(injectedRuntime ?? null);
   const decisionSessionIdRef = useRef<string | null>(null);
@@ -283,9 +297,7 @@ export function DecisionSessionRuntimeProvider({
   }, []);
 
   /** CAP-PLAT-04h — Runtime bind House; package from House slice. */
-  const runtimeBinding = realEstateDemo
-    ? { workspaceBinding: null, canonicalBinding: null }
-    : resolveRuntimeBinding();
+  const runtimeBinding = resolveRuntimeBinding(realEstateDemo, realEstateHouseId);
   const workspaceDraftBinding =
     isWorkspaceDraftContentUnavailable({
       runtimeContentAvailable:
@@ -345,7 +357,7 @@ export function DecisionSessionRuntimeProvider({
       return;
     }
 
-    const binding = resolveRuntimeBinding();
+    const binding = resolveRuntimeBinding(realEstateDemo, realEstateHouseId);
     if (
       isWorkspaceDraftContentUnavailable({
         runtimeContentAvailable:
@@ -423,20 +435,21 @@ export function DecisionSessionRuntimeProvider({
     void (async () => {
       const canonicalProjectId = projection?.project.projectId ?? null;
       const canonicalCompanyId = projection?.partner.companyId ?? null;
-      if (canonicalProjectId !== null) {
+      if (!realEstateDemo && canonicalProjectId !== null) {
         await hydrateDurableProjectPrivacy(
           canonicalProjectId,
           controller.signal,
         );
       }
-      if (canonicalCompanyId !== null) {
+      if (!realEstateDemo && canonicalCompanyId !== null) {
         await hydrateDurableCompanyContact(
           canonicalCompanyId,
           controller.signal,
         );
       }
       let durableOverlay = null;
-      if (canonicalHouseId !== null) {
+      // The public historical preview reads only published House content.
+      if (!realEstateDemo && canonicalHouseId !== null) {
         try {
           durableOverlay = await loadDurableHousePackageOverlay(
             canonicalHouseId,
@@ -482,6 +495,7 @@ export function DecisionSessionRuntimeProvider({
       }
       const housePackage = getBuilderRuntimeHousePackage();
       const scope: DecisionSessionScope | null =
+        !realEstateDemo &&
         canonicalCompanyId !== null &&
         canonicalProjectId !== null &&
         canonicalHouseId !== null
@@ -557,6 +571,8 @@ export function DecisionSessionRuntimeProvider({
   }, [
     injectedRuntime,
     packagePublicRoot,
+    realEstateDemo,
+    realEstateHouseId,
     runtimeHouseId,
     workspaceDraftBinding?.houseId,
     clientContentUnavailable,
@@ -635,7 +651,9 @@ export function DecisionSessionRuntimeProvider({
     return {
       experience: projectSynchronizedExperience(
         base,
-        realEstateDemo ? undefined : getNormalizedBuilderHousePackageAssets(),
+        realEstateDemo && realEstateHouseId === undefined
+          ? undefined
+          : getNormalizedBuilderHousePackageAssets(),
       ),
       ready: true,
       houseKnowledge:
@@ -657,6 +675,7 @@ export function DecisionSessionRuntimeProvider({
               selectedPriorityIds: base.context.decision.priorityIds,
             }),
       analyticsScope:
+        realEstateDemo ||
         projectBind === null ||
         projectBind.project === null ||
         projectBind.project.house === null
@@ -701,6 +720,7 @@ export function DecisionSessionRuntimeProvider({
     loadedRuntimeBindingKey,
     packageReady,
     realEstateDemo,
+    realEstateHouseId,
     requestedRuntimeBindingKey,
     revision,
   ]);

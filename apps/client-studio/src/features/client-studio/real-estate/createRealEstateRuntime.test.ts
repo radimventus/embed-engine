@@ -5,8 +5,12 @@ import { listGlobalGalleryPhotos } from "../runtime/experienceHouseMedia";
 import { realEstateConcepts } from "./catalog";
 import { createRealEstateRuntime } from "./createRealEstateRuntime";
 
-test("real-estate sessions use the selected house and support room and priority commands", () => {
-  for (const entry of realEstateConcepts) {
+test("archive-only sessions use their own house and support room and priority commands", () => {
+  const archiveOnly = realEstateConcepts.filter(
+    ({ house }) => house.clientStudioHouseId === undefined,
+  );
+  assert.deepEqual(archiveOnly.map(({ house }) => house.id), ["dum-001"]);
+  for (const entry of archiveOnly) {
     const runtime = createRealEstateRuntime(entry);
     const experience = runtime.getExperience();
     assert.ok(experience);

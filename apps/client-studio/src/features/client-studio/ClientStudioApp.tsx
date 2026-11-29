@@ -36,9 +36,12 @@ export function ClientStudioApp({
   initialLandingOffsetPx = 0,
 }: ClientStudioAppProps = {}) {
   const [legacyEnabled] = useState(() => isLegacyCommandRuntimeEnabled());
+  const realEstateHouseId = realEstateConcept?.house.clientStudioHouseId;
   const realEstateRuntime = useMemo(
-    () => realEstateConcept === null ? undefined : createRealEstateRuntime(realEstateConcept),
-    [realEstateConcept],
+    () => realEstateConcept === null || realEstateHouseId !== undefined
+      ? undefined
+      : createRealEstateRuntime(realEstateConcept),
+    [realEstateConcept, realEstateHouseId],
   );
   const [activeSceneId, setActiveSceneId] = useState<string | null>(
     () => decisionJourneyScenes()[0]?.id ?? null,
@@ -57,8 +60,9 @@ export function ClientStudioApp({
   return (
     <RealEstateConceptContext.Provider value={realEstateConcept}>
       <DecisionSessionRuntimeProvider
-        runtime={realEstateRuntime ?? runtime}
+        runtime={realEstateConcept === null ? runtime : realEstateRuntime}
         realEstateDemo={realEstateConcept !== null}
+        realEstateHouseId={realEstateHouseId}
       >
         <AppShell
           sidebar={
