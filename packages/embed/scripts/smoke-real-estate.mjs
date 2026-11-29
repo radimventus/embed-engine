@@ -190,6 +190,22 @@ async function checkConcept(page, { id, number, layout, room, mediaKey, canonica
   assert.ok(heroText.includes(layout), `${id} layout`);
   assert.doesNotMatch(heroText, new RegExp(`Dům ${alternate}|\\b0\\s*m²|\\d\\s*Kč`, "i"));
   const heroImage = app.getByTestId("real-estate-hero-image");
+  if (revisedDemo && screen === "mobile") {
+    assert.match(heroText, /Bungalov 4\+kk na pozemku 1\s*015\s*m²\./);
+    await heroImage.evaluate((image) => image.decode());
+    const { width, height } = page.viewportSize();
+    const firstScreen = [
+      heroImage,
+      heroSection.getByText("Historická realizace · prodáno", { exact: true }),
+      heroSection.locator("[data-embed-hero-cta]"),
+    ];
+    assert.equal(await page.evaluate(() => window.scrollY), 0);
+    for (const element of firstScreen) {
+      const box = await element.boundingBox();
+      assert.ok(box && box.x >= 0 && box.y >= 0 && box.x + box.width <= width && box.y + box.height <= height,
+        "Mobile hero must show the visualization, sold status and action in the initial viewport");
+    }
+  }
   const hero = await loadedImage(heroImage);
   const heroAsset = revisedDemo ? "l02-dum-002-siting.webp" : `${id}-exterior.webp`;
   assert.ok(hero.endsWith(`/${heroAsset}`), `${id} hero identity`);
@@ -199,7 +215,7 @@ async function checkConcept(page, { id, number, layout, room, mediaKey, canonica
     assert.equal(await page.locator("#location").isHidden(), true);
     assert.equal(await page.locator("#concept-header").isHidden(), true);
     assert.match(heroText, /historick(?:á|é|ou) realizac/i);
-    assert.match(heroText, /Podhájčí|Ostrava/i);
+    if (screen === "desktop") assert.match(heroText, /Podhájčí|Ostrava/i);
     assert.match(heroText, /1\s*015\s*m²/);
     assert.equal(
       await heroSection.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length),
