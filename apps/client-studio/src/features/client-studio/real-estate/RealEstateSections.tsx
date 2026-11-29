@@ -58,7 +58,9 @@ export function RealEstatePlotSection() {
           <p className="mb-3">{location.description}</p>
           <p>{plot.description}</p>
           {plot.areaM2 !== undefined ? (
-            <p className="mt-2">Výměra pozemku: {plot.areaM2} m²</p>
+            <p className="mt-2">
+              Historicky uváděná výměra pozemku: {plot.areaM2.toLocaleString("cs-CZ")} m²
+            </p>
           ) : null}
           {plot.orientation ? (
             <p className="mt-2">Orientace: {plot.orientation}</p>

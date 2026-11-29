@@ -5,8 +5,8 @@ import { chromium, devices } from "playwright";
 // node packages/embed/scripts/smoke-real-estate.mjs https://conis.cz
 const origin = new URL(process.argv[2] ?? "http://127.0.0.1:4173");
 const variants = [
-  ["l02-dum-001", "001", "5+kk"],
-  ["l02-dum-002", "002", "4+kk"],
+  { id: "l02-dum-001", number: "001", layout: "5+kk", room: "Koupelna", mediaKey: "bathroom" },
+  { id: "l02-dum-002", number: "002", layout: "4+kk", room: "Ložnice", mediaKey: "bedroom" },
 ];
 const screens = {
   desktop: { viewport: { width: 1440, height: 1000 } },
@@ -66,7 +66,7 @@ async function checkLegacy(page) {
   console.log("PASS original house launcher, tour and close");
 }
 
-async function checkConcept(page, [id, number, layout], screen) {
+async function checkConcept(page, { id, number, layout, room, mediaKey }, screen) {
   const jsErrors = [];
   page.on("pageerror", (error) => jsErrors.push(error.message));
   // Assert real context transmission without billing or provider variance.
@@ -95,6 +95,8 @@ async function checkConcept(page, [id, number, layout], screen) {
   await page.getByRole("link", { name: `Prohlédnout Dům ${number}` }).click();
   const app = page.locator(`[data-real-estate-concept="${id}"]`);
   await app.waitFor();
+  const headerContact = app.locator("[data-experience-header]").getByRole("link", { name: "Kontakt na DSE" });
+  assert.ok(await headerContact.evaluate((link) => link.getBoundingClientRect().right <= innerWidth + 1));
   const heroText = await app.locator("#hero").innerText();
   const alternate = number === "001" ? "002" : "001";
   assert.match(heroText, new RegExp(`Dům ${number}`, "i"));
@@ -121,13 +123,13 @@ async function checkConcept(page, [id, number, layout], screen) {
   assert.notEqual(tourPhoto, placement, "Tour must not reuse the placement study");
   const roomSelect = tour.getByRole("combobox", { name: "Místnost" });
   if (await roomSelect.isVisible()) {
-    await roomSelect.selectOption({ label: "Koupelna" });
+    await roomSelect.selectOption({ label: room });
   } else {
-    await tour.getByRole("button", { name: "Koupelna", exact: true }).click();
+    await tour.getByRole("button", { name: room, exact: true }).click();
   }
-  const bathroom = await loadedImage(mediaPanel.locator('img[src$="-bathroom.webp"]'));
-  assert.ok(new URL(bathroom).pathname.includes(`/dum-${number}-`), `${id} selected room identity`);
-  assert.notEqual(bathroom, tourPhoto);
+  const roomPhoto = await loadedImage(mediaPanel.locator(`img[src$="-${mediaKey}.webp"]`));
+  assert.ok(new URL(roomPhoto).pathname.includes(`/dum-${number}-`), `${id} selected room identity`);
+  assert.notEqual(roomPhoto, tourPhoto);
   assert.doesNotMatch(await tour.innerText(), /\b0\s*m²|\d\s*Kč/);
 
   await app.getByRole("button", { name: "Pokračovat →", exact: true }).click();
@@ -135,8 +137,12 @@ async function checkConcept(page, [id, number, layout], screen) {
   await catalog.waitFor();
   const priorityCards = catalog.getByRole("button", { name: /decision category$/ });
   assert.equal(await priorityCards.count(), 8);
-  await priorityCards.first().click();
-  assert.equal(await priorityCards.first().getAttribute("aria-pressed"), "true");
+  for (const card of await priorityCards.all()) {
+    await card.press("Space");
+    assert.equal(await card.getAttribute("aria-pressed"), "true");
+    await card.press("Space");
+    assert.equal(await card.getAttribute("aria-pressed"), "false");
+  }
   await app.getByRole("button", { name: "Přeskočit →", exact: true }).click();
   const advisor = app.getByRole("region", { name: "AI Advisor" });
   await advisor.getByText(new RegExp(`Právě si prohlížíte .*Dům ${number}`, "i")).waitFor();

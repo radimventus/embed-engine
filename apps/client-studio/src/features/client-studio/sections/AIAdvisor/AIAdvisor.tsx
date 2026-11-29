@@ -278,7 +278,7 @@ export function AIAdvisor() {
         </div>
 
         <div className={AI_ADVISOR_CONVERSATION_CELL_CLASS}>
-          <div className={AI_CHAT_CONTENT_CONTAINER_CLASS}>
+          <div className={`${AI_CHAT_CONTENT_CONTAINER_CLASS} ${realEstate === null ? '' : 'desktop:!w-full'}`}>
             <Conversation messages={messages} />
           </div>
         </div>

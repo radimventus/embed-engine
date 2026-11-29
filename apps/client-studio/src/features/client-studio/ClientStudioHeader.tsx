@@ -72,7 +72,9 @@ export function ClientStudioHeader() {
       data-experience-header=""
       className="relative sticky top-0 z-50 shrink-0 border-b border-embed-border-default bg-embed-background-primary pt-[env(safe-area-inset-top,0px)] mobile:static mobile:relative"
     >
-      <div className="mx-auto grid h-header w-full min-w-0 max-w-none grid-cols-[1fr_auto_1fr] items-center px-section desktop:w-canvas desktop:max-w-canvas">
+      <div className={`mx-auto grid h-header w-full min-w-0 max-w-none grid-cols-[1fr_auto_1fr] items-center px-section desktop:max-w-canvas ${
+        realEstate === null ? 'desktop:w-canvas' : ''
+      }`}>
         <div className="justify-self-start mobile:hidden">
           <PartnerBrandMark
             src={logoUrl}
