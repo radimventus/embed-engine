@@ -7,6 +7,7 @@ import { SECTION_SURFACE_CLASS } from '../../section-surface';
 import { useDecisionSessionRuntime } from '../../runtime/DecisionSessionRuntimeProvider';
 import { useDecisionContext } from '../../runtime/useDecisionContext';
 import { useRealEstateConcept } from '../../real-estate/RealEstateContext';
+import { isHistoricalDemo002 } from '../../real-estate/catalog';
 import { PILOT_SECTION_IDS } from '../../pilot/pilotVocabulary';
 import {
   categorizeAiQuestion,
@@ -20,6 +21,7 @@ import {
   AI_ADVISOR_HEADER_CELL_CLASS,
   AI_ADVISOR_INPUT_CELL_CLASS,
   AI_CHAT_CONTENT_CONTAINER_CLASS,
+  FAQ_COLUMN_WIDTH_CLASS,
 } from './ai-advisor-layout';
 import { Conversation } from './Conversation';
 import { Disclaimer } from './Disclaimer';
@@ -71,6 +73,7 @@ export function AIAdvisor() {
   const decision = useDecisionContext();
   const analytics = useOptionalDecisionAnalytics();
   const realEstate = useRealEstateConcept();
+  const historicalDemo = isHistoricalDemo002(realEstate);
   const realEstateAdvisor = useMemo(
     () => realEstate === null ? null : createRealEstateAdvisorContext(realEstate),
     [realEstate],
@@ -90,17 +93,19 @@ export function AIAdvisor() {
   );
   const faqItems = useMemo(() => {
     if (realEstateAdvisor !== null) {
+      if (historicalDemo) return realEstateAdvisor.faq;
       // Keep priority coaching but omit facts from the legacy house package.
       return [...realEstateAdvisor.faq, ...faqItemsForExperience({ ai, priorityIds })];
     }
     return houseKnowledge !== null && houseKnowledge.priorityFaq.length > 0
       ? faqItemsFromCanonicalHouseKnowledge(houseKnowledge)
       : faqItemsForExperience({ ai, priorityIds });
-  }, [ai, houseKnowledge, priorityIds, realEstateAdvisor]);
+  }, [ai, historicalDemo, houseKnowledge, priorityIds, realEstateAdvisor]);
   const openingText = useMemo(() => {
+    if (historicalDemo && realEstateAdvisor !== null) return realEstateAdvisor.opening;
     const opening = advisorOpeningForExperience({ ai, priorityIds });
     return realEstateAdvisor === null ? opening : `${opening}\n\n${realEstateAdvisor.opening}`;
-  }, [ai, priorityIds, realEstateAdvisor]);
+  }, [ai, historicalDemo, priorityIds, realEstateAdvisor]);
   const [inputValue, setInputValue] = useState('');
   const [messages, setMessages] = useState<Message[]>(() => [
     createAssistantSeed(openingText),
@@ -265,7 +270,16 @@ export function AIAdvisor() {
     >
       <div className={AI_ADVISOR_GRID_CLASS}>
         <div className={AI_ADVISOR_FAQ_COLUMN_CELL_CLASS}>
-          <FaqTitle realEstate={realEstateAdvisor !== null} />
+          {historicalDemo ? (
+            <div className={`${FAQ_COLUMN_WIDTH_CLASS} shrink-0`}>
+              <h2 className="m-0 border-l-2 border-[#B8922D] pl-3 text-lg font-bold text-embed-brand-navy">
+                Co si ověřit při výběru bydlení
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-embed-foreground-primary/75">
+                Otázky k domu, pozemku a lokalitě, které vám pomohou při vlastní prohlídce.
+              </p>
+            </div>
+          ) : <FaqTitle realEstate={realEstateAdvisor !== null} />}
           <FaqList
             items={faqItems}
             onQuestionSelect={handleQuestionSelect}
@@ -274,7 +288,11 @@ export function AIAdvisor() {
         </div>
 
         <div className={AI_ADVISOR_HEADER_CELL_CLASS}>
-          <SectionHeader />
+          {historicalDemo ? (
+            <h2 className="m-0 border-b border-[#B8922D] pb-3 text-lg font-bold text-embed-brand-navy">
+              Poradce CONIS
+            </h2>
+          ) : <SectionHeader />}
         </div>
 
         <div className={AI_ADVISOR_CONVERSATION_CELL_CLASS}>

@@ -5,6 +5,7 @@ import { useOptionalDecisionAnalytics } from "../../analytics";
 import { navigateToJourneySection } from "../../foundation";
 import { PILOT_SECTION_IDS } from "../../pilot/pilotVocabulary";
 import { useRealEstateConcept } from "../../real-estate/RealEstateContext";
+import { isHistoricalDemo002 } from "../../real-estate/catalog";
 
 /**
  * Primary Hero CTA — Morning Baseline reference (PT-HERO-00).
@@ -13,9 +14,10 @@ import { useRealEstateConcept } from "../../real-estate/RealEstateContext";
  * Uses the canonical journey navigator so CTA and pinned TOUR positioning share
  * one target resolver and one programmatic animation authority.
  */
-export function HeroCTA() {
+export function HeroCTA({ label }: { label?: string }) {
   const analytics = useOptionalDecisionAnalytics();
   const realEstate = useRealEstateConcept();
+  const href = `#${realEstate === null || isHistoricalDemo002(realEstate) ? PILOT_SECTION_IDS.socialProof : PILOT_SECTION_IDS.walkthrough}`;
 
   const handleNavigate = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
@@ -28,16 +30,16 @@ export function HeroCTA() {
         surfaceId: "hero",
       });
     }
-    window.history.pushState(null, "", `#${realEstate === null ? PILOT_SECTION_IDS.socialProof : PILOT_SECTION_IDS.walkthrough}`);
+    window.history.pushState(null, "", href);
   };
 
   return (
     <PrimaryLink
-      href={`#${realEstate === null ? PILOT_SECTION_IDS.socialProof : PILOT_SECTION_IDS.walkthrough}`}
+      href={href}
       data-embed-hero-cta=""
       onClick={handleNavigate}
     >
-      {realEstate === null ? "Podívat se dovnitř – video →" : "Prohlédnout interiér →"}
+      {label ?? (realEstate === null ? "Podívat se dovnitř – video →" : "Prohlédnout interiér →")}
     </PrimaryLink>
   );
 }

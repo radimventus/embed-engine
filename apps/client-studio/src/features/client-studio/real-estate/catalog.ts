@@ -207,3 +207,7 @@ export const realEstateConcepts: readonly RealEstateContext[] = concepts
 export function resolveRealEstateConcept(id: string): RealEstateContext | null {
   return realEstateConcepts.find(({ concept }) => concept.id === id) ?? null;
 }
+
+export function isHistoricalDemo002(entry: RealEstateContext | null): boolean {
+  return entry?.concept.id === 'l02-dum-002' && entry.concept.publicationStatus === 'historical';
+}

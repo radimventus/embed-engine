@@ -66,6 +66,7 @@
       ["l02-dum-002", "Dům 002"],
     ]);
     const status = document.getElementById("concept-status");
+    const conceptHeader = document.getElementById("concept-header");
     const conceptName = conceptNames.get(conceptId);
 
     if (conceptId !== null && !conceptName) {
@@ -74,7 +75,7 @@
     } else if (conceptName) {
       document.title = `${conceptName} · Krásné Pole L02 | CONIS`;
       document.getElementById("location").hidden = true;
-      document.getElementById("concept-header").hidden = false;
+      conceptHeader.hidden = conceptId === "l02-dum-002";
       status.hidden = false;
       status.textContent = "Načítáme prohlídku domu…";
 
@@ -102,6 +103,7 @@
         });
         status.hidden = true;
       } catch {
+        conceptHeader.hidden = false;
         status.textContent = "Prohlídku se nepodařilo načíst. Zkuste stránku načíst znovu.";
       }
     }

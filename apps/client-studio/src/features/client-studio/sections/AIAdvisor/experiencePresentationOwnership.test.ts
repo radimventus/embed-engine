@@ -45,6 +45,13 @@ it('grounds FAQ and chat in the selected historical concept and scopes their con
   assert.ok(firstAdvisor.object.knowledge?.entries.every((entry) => entry.id.startsWith(`${first.concept.id}:`)));
   assert.match(firstAdvisor.faq[0]!.answer, /historickou referenci.*prodány/);
   assert.match(firstAdvisor.object.knowledge?.entries[0]?.modelConstraints?.join(' ') ?? '', /Nedoplňuj odhady ceny, dostupnosti/);
+  assert.equal(secondAdvisor.faq.length, 4);
+  assert.match(secondAdvisor.faq[0]!.answer, /Podle archivu Domy s energií byl Dům 002 prodán/);
+  assert.match(secondAdvisor.faq[2]!.answer, /Archivní nabídka uváděla výměru pozemku 1\s015\s*m²/);
+  assert.match(secondAdvisor.faq[2]!.answer, /orientaci ke světovým stranám sama nedokládá/);
+  assert.equal(secondAdvisor.object.attributes?.landArea, 1015);
+  assert.equal(secondAdvisor.object.attributes?.price, undefined);
+  assert.match(secondAdvisor.object.knowledge?.entries[0]?.modelConstraints?.join(' ') ?? '', /historickou realizaci nepředstavuj jako aktivní nabídku/);
   assert.equal(secondAdvisor.faq[2]?.answer, secondAdvisor.object.knowledge?.entries[2]?.text);
 
   const baseScope = {

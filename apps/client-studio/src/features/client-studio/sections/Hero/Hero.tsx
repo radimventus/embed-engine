@@ -5,6 +5,8 @@ import { SocialProof } from './SocialProof';
 import { SECTION_SURFACE_CLASS } from '../../section-surface';
 import { PILOT_SECTION_IDS } from '../../pilot/pilotVocabulary';
 import { useRealEstateConcept } from '../../real-estate/RealEstateContext';
+import { RealEstateDemoHero } from '../../real-estate/RealEstateDemoHero';
+import { isHistoricalDemo002 } from '../../real-estate/catalog';
 
 /**
  * Opening Decision Surface — Object Discovery (CSCB-02 / SR-002).
@@ -15,6 +17,10 @@ import { useRealEstateConcept } from '../../real-estate/RealEstateContext';
  */
 export function Hero() {
   const realEstate = useRealEstateConcept();
+  if (realEstate && isHistoricalDemo002(realEstate)) {
+    return <RealEstateDemoHero entry={realEstate} />;
+  }
+
   return (
     <section
       id={PILOT_SECTION_IDS.hero}

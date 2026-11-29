@@ -7,7 +7,7 @@ const origin = new URL(process.argv[2] ?? "http://127.0.0.1:4173");
 const canonicalHouseId =
   "reference-v1-company-domy-s-energii-project-domy-s-energii-bungalov-4kk";
 const variants = [
-  { id: "l02-dum-002", number: "002", layout: "4+kk", canonical: true },
+  { id: "l02-dum-002", number: "002", layout: "4+kk", canonical: true, revisedDemo: true },
   { id: "l02-dum-001", number: "001", layout: "5+kk", room: "Koupelna", mediaKey: "bathroom" },
 ];
 const screens = {
@@ -15,6 +15,14 @@ const screens = {
   mobile: devices["iPhone 13"],
 };
 const browser = await chromium.launch();
+
+async function blockProductionWrites(page) {
+  await page.route("**/*", (route) =>
+    ["GET", "HEAD", "OPTIONS"].includes(route.request().method())
+      ? route.fallback()
+      : route.abort(),
+  );
+}
 
 async function open(page, path) {
   const response = await page.goto(new URL(path, origin).href, {
@@ -133,7 +141,7 @@ async function checkLegacy(page) {
   return canonicalTour;
 }
 
-async function checkConcept(page, { id, number, layout, room, mediaKey, canonical }, screen, canonicalTour) {
+async function checkConcept(page, { id, number, layout, room, mediaKey, canonical, revisedDemo }, screen, canonicalTour) {
   const jsErrors = [];
   page.on("pageerror", (error) => jsErrors.push(error.message));
   const forbiddenRequests = [];
@@ -175,18 +183,43 @@ async function checkConcept(page, { id, number, layout, room, mediaKey, canonica
   await app.waitFor();
   const headerContact = app.locator("[data-experience-header]").getByRole("link", { name: "Kontakt na DSE" });
   assert.ok(await headerContact.evaluate((link) => link.getBoundingClientRect().right <= innerWidth + 1));
-  const heroText = await app.locator("#hero").innerText();
+  const heroSection = app.locator("#hero");
+  const heroText = await heroSection.innerText();
   const alternate = number === "001" ? "002" : "001";
   assert.match(heroText, new RegExp(`Dům ${number}`, "i"));
   assert.ok(heroText.includes(layout), `${id} layout`);
   assert.doesNotMatch(heroText, new RegExp(`Dům ${alternate}|\\b0\\s*m²|\\d\\s*Kč`, "i"));
-  const hero = await loadedImage(app.getByTestId("real-estate-hero-image"));
-  assert.ok(hero.endsWith(`/${id}-exterior.webp`), `${id} hero identity`);
+  const heroImage = app.getByTestId("real-estate-hero-image");
+  const hero = await loadedImage(heroImage);
+  const heroAsset = revisedDemo ? "l02-dum-002-siting.webp" : `${id}-exterior.webp`;
+  assert.ok(hero.endsWith(`/${heroAsset}`), `${id} hero identity`);
   const plot = app.getByTestId("real-estate-plot");
+  if (revisedDemo) {
+    assert.equal(await page.locator("h1:visible").count(), 1);
+    assert.equal(await page.locator("#location").isHidden(), true);
+    assert.equal(await page.locator("#concept-header").isHidden(), true);
+    assert.match(heroText, /historick(?:á|é|ou) realizac/i);
+    assert.match(heroText, /Podhájčí|Ostrava/i);
+    assert.match(heroText, /1\s*015\s*m²/);
+    assert.equal(
+      await heroSection.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length),
+      screen === "desktop" ? 2 : 1,
+      `${id} ${screen}: image and story use the intended columns`,
+    );
+    await heroSection.locator("[data-embed-hero-cta]").click();
+    await page.waitForFunction(() => {
+      const destination = document.querySelector('[data-testid="real-estate-plot"]');
+      const position = destination?.getBoundingClientRect();
+      return position && position.top < innerHeight * 0.55 && position.bottom > 0;
+    });
+  }
   await plot.scrollIntoViewIfNeeded();
-  assert.match(await plot.innerText(), /Podhájčí/i);
+  const plotText = await plot.innerText();
+  assert.match(plotText, /Podhájčí/i);
+  if (revisedDemo) assert.match(plotText, /1\s*015\s*m²/);
   const placement = await loadedImage(plot.locator("img").first());
-  assert.ok(placement.endsWith(`/${id}-siting.webp`), `${id} placement identity`);
+  const plotAsset = revisedDemo ? "l02-site-overview.webp" : `${id}-siting.webp`;
+  assert.ok(placement.endsWith(`/${plotAsset}`), `${id} placement identity`);
   assert.equal(
     await plot.getByRole("link", { name: new RegExp(`Dům ${alternate} na DSE`) }).getAttribute("href"),
     `https://www.domysenergii.cz/realizov%C3%A1no/dum-${alternate}`,
@@ -194,6 +227,13 @@ async function checkConcept(page, { id, number, layout, room, mediaKey, canonica
 
   const tour = app.getByTestId("real-estate-tour");
   await tour.getByRole("heading", { name: /PROCHÁZKA DOMEM/i }).waitFor();
+  if (revisedDemo) {
+    await plot.getByRole("link", { name: /Pokračovat k prohlídce domu/ }).click();
+    await page.waitForFunction(() => {
+      const position = document.getElementById("walkthrough")?.getBoundingClientRect();
+      return position && position.top < innerHeight * 0.55 && position.bottom > 0;
+    });
+  }
   let tourPhoto;
   if (canonical) {
     assert.equal(await app.getAttribute("data-object-id"), canonicalHouseId);
@@ -230,7 +270,9 @@ async function checkConcept(page, { id, number, layout, room, mediaKey, canonica
   const availabilityFaq = advisor.getByRole("button").filter({ hasText: "Je tato realizace na prodej?" });
   await availabilityFaq.click();
   assert.equal(await availabilityFaq.getAttribute("aria-expanded"), "true");
-  await advisor.getByText(/historickou referenci.*oba domy byly prodány/i).waitFor();
+  await advisor.getByText(
+    revisedDemo ? /Dům 002 prodán.*aktuální dostupnost a cenu/i : /historickou referenci.*oba domy byly prodány/i,
+  ).waitFor();
   const question = advisor.getByPlaceholder("Zadejte svůj dotaz");
   await question.fill("Je to historická realizace?");
   await question.press("Enter");
@@ -240,7 +282,9 @@ async function checkConcept(page, { id, number, layout, room, mediaKey, canonica
   const racioScene = app.locator("[data-journey-scene]:has(#ai-advisor)");
   await racioScene.getByRole("button", { name: "Pokračovat →", exact: true }).click();
   const contact = app.getByTestId("real-estate-contact");
-  await contact.getByRole("heading", { name: "Informace a konzultace" }).waitFor();
+  await contact.getByRole("heading", {
+    name: revisedDemo ? "Zajímá vás podobné bydlení?" : "Informace a konzultace",
+  }).waitFor();
   assert.equal(
     await contact.getByRole("link", { name: /kontakt Domy s energií/i }).getAttribute("href"),
     "https://www.domysenergii.cz/kontakt",
@@ -256,17 +300,29 @@ async function checkConcept(page, { id, number, layout, room, mediaKey, canonica
 }
 
 try {
-  const page = await browser.newPage(screens.desktop);
+  const page = await browser.newPage({ ...screens.desktop, serviceWorkers: "block" });
   page.setDefaultTimeout(15_000);
+  await blockProductionWrites(page);
   await checkLocation(page);
   const canonicalTour = await checkLegacy(page);
   await page.close();
 
   for (const [name, config] of Object.entries(screens)) {
+    if (name === "mobile") {
+      const originalHouse = await browser.newPage({ ...config, serviceWorkers: "block" });
+      originalHouse.setDefaultTimeout(15_000);
+      try {
+        await blockProductionWrites(originalHouse);
+        assert.deepEqual(await checkLegacy(originalHouse), canonicalTour);
+      } finally {
+        await originalHouse.close();
+      }
+    }
     const results = [];
     for (const variant of variants) {
-      const conceptPage = await browser.newPage(config);
+      const conceptPage = await browser.newPage({ ...config, serviceWorkers: "block" });
       conceptPage.setDefaultTimeout(15_000);
+      await blockProductionWrites(conceptPage);
       try {
         results.push(await checkConcept(conceptPage, variant, name, canonicalTour));
       } finally {

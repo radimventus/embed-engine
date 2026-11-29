@@ -1,6 +1,7 @@
-import type { RealEstateImage } from "./catalog";
-import { realEstateConcepts } from "./catalog";
+import type { RealEstateContext, RealEstateImage } from "./catalog";
+import { isHistoricalDemo002, realEstateConcepts } from "./catalog";
 import { useRealEstateConcept } from "./RealEstateContext";
+import { scrollToSection } from "../foundation/scrollToSection";
 import { PILOT_SECTION_IDS } from "../pilot/pilotVocabulary";
 import { resolvePublicAssetUrl } from "../runtime/presentationAssetBase";
 import {
@@ -29,6 +30,66 @@ function StudyImage({ image }: { readonly image: RealEstateImage }) {
   );
 }
 
+function HistoricalDemoPlot({
+  location,
+  plot,
+  alternatives,
+}: Pick<RealEstateContext, "location" | "plot"> & {
+  readonly alternatives: readonly RealEstateContext[];
+}) {
+  return (
+    <section
+      id={PILOT_SECTION_IDS.socialProof}
+      tabIndex={-1}
+      className="min-w-0 scroll-mt-header border-y border-embed-border-default bg-embed-background-primary px-section py-7 text-embed-brand-navy tablet:py-10"
+      aria-labelledby="real-estate-plot-heading"
+      data-testid="real-estate-plot"
+    >
+      <h2 id="real-estate-plot-heading" className="mb-4 border-l-2 border-[#B8922D] pl-3 text-2xl font-bold">
+        Pozemek a lokalita
+      </h2>
+      <div className="grid min-w-0 gap-5 tablet:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] tablet:items-center tablet:gap-8">
+        <StudyImage image={location.sitePlan} />
+        <div className="min-w-0 space-y-3 leading-relaxed">
+          <p className="font-semibold">
+            {location.street} · {location.district}
+          </p>
+          <p>
+            Archivní vizualizace ukazuje zahradu a příjezd ke krytému stání. Bungalov je podle archivu osazen podél uliční čáry.
+          </p>
+          {plot.areaM2 !== undefined ? (
+            <p>
+              <strong className="whitespace-nowrap">{plot.areaM2.toLocaleString("cs-CZ")}&nbsp;m²</strong>{" "}
+              · výměra pozemku uváděná v archivní nabídce
+            </p>
+          ) : null}
+          <a
+            className="inline-flex min-h-11 items-center border-b border-solid border-[#B8922D] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-embed-brand-navy"
+            href={`#${PILOT_SECTION_IDS.walkthrough}`}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              scrollToSection(PILOT_SECTION_IDS.walkthrough);
+            }}
+          >
+            Pokračovat k prohlídce domu →
+          </a>
+        </div>
+      </div>
+      <nav aria-label="Lokalita a další realizace" className="mt-3 flex flex-wrap gap-x-5 text-sm">
+        <a className="inline-flex min-h-11 items-center font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-embed-brand-navy" href={location.publicUrl}>
+          Archiv lokality na Domy s energií
+        </a>
+        {alternatives.map(({ concept, house }) => (
+          <a key={concept.id} className="inline-flex min-h-11 items-center font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-embed-brand-navy" href={concept.publicUrl}>
+            Jiný koncept · {house.title} na DSE →
+          </a>
+        ))}
+      </nav>
+    </section>
+  );
+}
+
 export function RealEstatePlotSection() {
   const entry = useRealEstateConcept();
   if (entry === null) return null;
@@ -37,6 +98,10 @@ export function RealEstatePlotSection() {
     (item) =>
       item.location.id === location.id && item.concept.id !== concept.id,
   );
+
+  if (isHistoricalDemo002(entry)) {
+    return <HistoricalDemoPlot location={location} plot={plot} alternatives={alternatives} />;
+  }
 
   return (
     <section
@@ -132,6 +197,39 @@ export function RealEstateTourDetails() {
 export function RealEstateContact({ onBack }: { readonly onBack: () => void }) {
   const entry = useRealEstateConcept();
   if (entry === null) return null;
+  if (isHistoricalDemo002(entry)) {
+    return (
+      <section
+        id={PILOT_SECTION_IDS.audit}
+        className="rounded-lg bg-embed-brand-navy px-section py-9 text-white tablet:py-12"
+        aria-labelledby="real-estate-contact-heading"
+        data-testid="real-estate-contact"
+      >
+        <h2 id="real-estate-contact-heading" className="mb-3 border-l-2 border-[#D4B562] pl-3 text-2xl font-bold tablet:text-3xl">
+          Zajímá vás podobné bydlení?
+        </h2>
+        <p className="mb-5 max-w-prose leading-relaxed">
+          Spojíme se s vámi. S týmem Domy s energií můžete probrat vhodný dům a pozemek, osobní konzultaci nebo prohlídku typového domu.
+        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            className="inline-flex min-h-11 items-center rounded-md bg-[#D4B562] px-4 py-2 font-semibold !text-[#001930] hover:bg-[#E0C580] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            href={entry.location.contactUrl}
+          >
+            Přejít na kontakt Domy s energií →
+          </a>
+          <button
+            type="button"
+            className="inline-flex min-h-11 items-center px-3 text-white underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            onClick={onBack}
+          >
+            ← Zpět
+          </button>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       id={PILOT_SECTION_IDS.audit}

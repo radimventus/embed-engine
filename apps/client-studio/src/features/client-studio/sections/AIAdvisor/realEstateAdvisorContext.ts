@@ -1,6 +1,6 @@
 import type { ObjectContextInput } from '@embed-engine/ai';
 
-import type { RealEstateContext } from '../../real-estate/catalog';
+import { isHistoricalDemo002, type RealEstateContext } from '../../real-estate/catalog';
 import type { ExperienceFaqItem } from './experiencePresentation';
 
 const STATUS_DESCRIPTION: Record<RealEstateContext['concept']['publicationStatus'], string> = {
@@ -12,24 +12,54 @@ const STATUS_DESCRIPTION: Record<RealEstateContext['concept']['publicationStatus
     'Jde o připravovaný koncept. Prodej, cena a právní stav nejsou potvrzené.',
 };
 
-/** Ground both surfaces in the selected catalog entry, independently of the house runtime. */
-export function createRealEstateAdvisorContext({
+function historicalDemoQuestions({
   concept,
   house,
   location,
   plot,
-}: RealEstateContext): {
+}: RealEstateContext): readonly ExperienceFaqItem[] {
+  const plotArea = plot.areaM2 === undefined
+    ? 'Výměra pozemku není v této ukázce doložena.'
+    : `Archivní nabídka uváděla výměru pozemku ${plot.areaM2.toLocaleString('cs-CZ')} m².`;
+  return [
+    {
+      id: `${concept.id}:availability`,
+      question: 'Je tato realizace na prodej?',
+      answer: `Podle archivu Domy s energií byl ${house.title} prodán. U podobného bydlení si aktuální dostupnost a cenu ověřte při konzultaci s DSE.`,
+    },
+    {
+      id: `${concept.id}:location`,
+      question: 'Co vzít v úvahu při návštěvě lokality?',
+      answer: `Lokalita ${location.id.toUpperCase()} leží v ulici ${location.street} v Ostravě–Krásném Poli. Pro vlastní rozhodnutí se projděte po okolí a ověřte si pěší trasu na zastávku MHD nebo do školy.`,
+    },
+    {
+      id: `${concept.id}:plot`,
+      question: 'Co ukazuje osazení domu a co je třeba ověřit?',
+      answer: `${plotArea} Vizualizace ukazuje vztah domu k zahradě a příjezdu. Hranice parcely ani orientaci ke světovým stranám sama nedokládá.`,
+    },
+    {
+      id: `${concept.id}:house`,
+      question: 'Čeho si všímat při prohlídce domu?',
+      answer: `Prohlídka bungalovu ${house.layout} ukazuje, jak na vstup a chodbu navazuje denní část s kuchyní a jak jsou od ní oddělené ložnice. Zkuste si projít vlastní cestu od příjezdu přes vstup až do kuchyně.`,
+    },
+  ];
+}
+
+/** Ground both surfaces in the selected catalog entry, independently of the house runtime. */
+export function createRealEstateAdvisorContext(entry: RealEstateContext): {
   readonly opening: string;
   readonly faq: readonly ExperienceFaqItem[];
   readonly object: ObjectContextInput;
 } {
+  const { concept, house, location, plot } = entry;
+  const historicalDemo = isHistoricalDemo002(entry);
   const locationDescription = `${location.title}, ulice ${location.street}. ${location.description}`;
   const plotDetails = [
     plot.description,
     plot.areaM2 === undefined ? '' : `Plocha pozemku je ${plot.areaM2} m².`,
     plot.orientation ?? 'Orientace ke světovým stranám není doložena.',
   ].filter(Boolean).join(' ');
-  const faq: readonly ExperienceFaqItem[] = [
+  const faq: readonly ExperienceFaqItem[] = historicalDemo ? historicalDemoQuestions(entry) : [
     {
       id: `${concept.id}:availability`,
       question: 'Je tato realizace na prodej?',
@@ -55,7 +85,9 @@ export function createRealEstateAdvisorContext({
   ];
 
   return {
-    opening: `Můžeme se podívat i na pozemek a lokalitu této realizace. Právě si prohlížíte ${concept.title}.`,
+    opening: historicalDemo
+      ? `Právě si prohlížíte ${concept.title}. Zeptejte se, jak spolu souvisejí dům, zahrada a příjezd, nebo co si ověřit u podobného bydlení.`
+      : `Můžeme se podívat i na pozemek a lokalitu této realizace. Právě si prohlížíte ${concept.title}.`,
     faq,
     object: {
       objectId: concept.id,
@@ -79,6 +111,9 @@ export function createRealEstateAdvisorContext({
                 modelConstraints: [
                   'Odpovídej pro vybraný realitní koncept. Nemíchej fakta jiných domů, pozemků ani typových projektů.',
                   'Nedoplňuj odhady ceny, dostupnosti, orientace, právního stavu ani jiné chybějící údaje. U nedoloženého údaje uveď, že není ověřen.',
+                  ...(historicalDemo
+                    ? ['Při odpovědi rozliš dispozici domu, archivní výměru pozemku a údaje o lokalitě. Tuto historickou realizaci nepředstavuj jako aktivní nabídku.']
+                    : []),
                 ],
               }
             : {}),

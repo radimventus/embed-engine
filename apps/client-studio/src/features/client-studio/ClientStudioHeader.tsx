@@ -11,6 +11,8 @@ import { PartnerBrandMark } from './PartnerBrandMark';
 import { HeaderContactMenu } from './header/HeaderContactMenu';
 import { HeaderSaveMenu } from './header/HeaderSaveMenu';
 import { useRealEstateConcept } from './real-estate/RealEstateContext';
+import { isHistoricalDemo002 } from './real-estate/catalog';
+import { resolvePublicAssetUrl } from './runtime/presentationAssetBase';
 import {
   formatClientPartnerHouseTitle,
   resolveClientRuntimeBinding,
@@ -66,6 +68,27 @@ export function ClientStudioHeader() {
     setLogoUrl(projection.branding.logoUrl ?? null);
     setTitle(formatClientPartnerHouseTitle(projection));
   }, [realEstate, session?.activeHouseId, session?.projectId]);
+
+  if (realEstate && isHistoricalDemo002(realEstate)) {
+    return (
+      <header
+        data-experience-header=""
+        className="sticky top-0 z-50 shrink-0 border-b border-embed-border-default bg-[#F7F6F4] pt-[env(safe-area-inset-top,0px)] text-[#001930] mobile:static"
+      >
+        <nav
+          aria-label="Lokalita a kontakt"
+          className="mx-auto flex h-header max-w-[90rem] items-center justify-between gap-2 px-section text-sm font-semibold mobile:pl-16"
+        >
+          <a href={resolvePublicAssetUrl('/real-estate/')} className="underline underline-offset-4">
+            ← Lokalita L02
+          </a>
+          <a href={realEstate.location.contactUrl} className="underline underline-offset-4">
+            Kontakt na DSE
+          </a>
+        </nav>
+      </header>
+    );
+  }
 
   return (
     <header
