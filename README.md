@@ -19,3 +19,5 @@ Snímky skutečně vykresleného izolovaného vizuálního náhledu PTC B. Obsah
 - Kontakt · [Desktop](screens/desktop-contact.png) · [Mobil](screens/mobile-contact.png)
 
 Technické kontroly prošly v desktopovém i mobilním zobrazení. Samostatné vizuální posouzení GPT čeká na zobrazení snímků.
+
+[Všech 14 snímků v jednom PDF](conis-dum-002-snimky.pdf)
