@@ -10,6 +10,7 @@ import actionPdfUrl from '../../assets/icons/action-pdf.png';
 import { PartnerBrandMark } from './PartnerBrandMark';
 import { HeaderContactMenu } from './header/HeaderContactMenu';
 import { HeaderSaveMenu } from './header/HeaderSaveMenu';
+import { useRealEstateConcept } from './real-estate/RealEstateContext';
 import {
   formatClientPartnerHouseTitle,
   resolveClientRuntimeBinding,
@@ -25,16 +26,21 @@ function projectionAlt(title: string): string {
 
 export function ClientStudioHeader() {
   const { session } = usePlatformSession();
+  const realEstate = useRealEstateConcept();
   const [title, setTitle] = useState('');
-  const mobileHouseTitle = title
+  const headerTitle = realEstate === null
+    ? title
+    : `${realEstate.location.title} · ${realEstate.house.title}`;
+  const mobileHouseTitle = headerTitle
     .split("·")
     .map((part) => part.trim())
     .filter(Boolean)
-    .at(-1) ?? title;
+    .at(-1) ?? headerTitle;
 
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
 
   useEffect(() => {
+    if (realEstate !== null) return;
     const workspaceDraft =
       session?.projectId !== null && session?.projectId !== undefined
         ? listWorkspaceHouses(session.projectId).find(
@@ -59,7 +65,7 @@ export function ClientStudioHeader() {
     }
     setLogoUrl(projection.branding.logoUrl ?? null);
     setTitle(formatClientPartnerHouseTitle(projection));
-  }, [session?.activeHouseId, session?.projectId]);
+  }, [realEstate, session?.activeHouseId, session?.projectId]);
 
   return (
     <header
@@ -70,17 +76,23 @@ export function ClientStudioHeader() {
         <div className="justify-self-start mobile:hidden">
           <PartnerBrandMark
             src={logoUrl}
-            alt={projectionAlt(title)}
+            alt={projectionAlt(headerTitle)}
           />
         </div>
         <p
           className="max-w-[12rem] truncate text-center text-sm text-embed-foreground-primary/70 tablet:max-w-[16rem] tablet:text-base desktop:max-w-[20rem]"
           data-testid="client-partner-title"
         >
-          <span className="mobile:hidden">{title}</span>
+          <span className="mobile:hidden">{headerTitle}</span>
           <span className="hidden mobile:inline">{mobileHouseTitle}</span>
         </p>
         <div className="flex items-center justify-end gap-3 justify-self-end desktop:gap-section">
+          {realEstate !== null ? (
+            <a href={realEstate.location.contactUrl} className="text-sm font-semibold underline">
+              Kontakt na DSE
+            </a>
+          ) : (
+          <>
           <HeaderContactMenu
             icon={
               <img
@@ -105,6 +117,8 @@ export function ClientStudioHeader() {
               />
             }
           />
+          </>
+          )}
         </div>
       </div>
     </header>

@@ -8,6 +8,7 @@ import {
   formatDecisionKeyCs,
 } from '../../pilot/decisionTerminalLabels';
 import { formatOutcomeStatusCs } from '../../pilot/pilotVocabulary';
+import { resolveRealEstateConcept } from '../../real-estate/catalog';
 import { createTestBuilderRuntime } from '../../runtime/builderPackageTestInstall';
 import {
   advisorIntroFromAiContext,
@@ -22,6 +23,42 @@ import {
 import { decisionReportPreviewFromTerminal } from '../DecisionReportPreview/DecisionReportPreviewViewModel';
 import { recommendationViewFromTerminal } from '../PriorityEngine/RecommendationViewModel';
 import { coachFaqItemsFromPriorities } from '../PriorityEngine/priorityCoachingDialogue';
+import { createEmbedAISessionScope } from './embedAIService';
+import { createRealEstateAdvisorContext } from './realEstateAdvisorContext';
+
+it('grounds FAQ and chat in the selected historical concept and scopes their conversations separately', () => {
+  const first = resolveRealEstateConcept('l02-dum-001');
+  const second = resolveRealEstateConcept('l02-dum-002');
+  assert.ok(first);
+  assert.ok(second);
+
+  const firstAdvisor = createRealEstateAdvisorContext(first);
+  const secondAdvisor = createRealEstateAdvisorContext(second);
+  assert.equal(firstAdvisor.object.objectId, first.concept.id);
+  assert.equal(secondAdvisor.object.objectId, second.concept.id);
+  assert.equal(firstAdvisor.object.attributes?.layout, first.house.layout);
+  assert.equal(secondAdvisor.object.attributes?.layout, second.house.layout);
+  assert.equal(firstAdvisor.object.attributes?.price, undefined);
+  assert.equal(firstAdvisor.object.attributes?.landArea, undefined);
+  assert.equal(firstAdvisor.object.attributes?.usableArea, undefined);
+  assert.notEqual(firstAdvisor.object.attributes?.plotId, secondAdvisor.object.attributes?.plotId);
+  assert.ok(firstAdvisor.object.knowledge?.entries.every((entry) => entry.id.startsWith(`${first.concept.id}:`)));
+  assert.match(firstAdvisor.faq[0]!.answer, /historickou referenci.*prodány/);
+  assert.match(firstAdvisor.object.knowledge?.entries[0]?.modelConstraints?.join(' ') ?? '', /Nedoplňuj odhady ceny, dostupnosti/);
+  assert.equal(secondAdvisor.faq[2]?.answer, secondAdvisor.object.knowledge?.entries[2]?.text);
+
+  const baseScope = {
+    companyId: 'dse',
+    projectId: 'l02',
+    runtimeHouseId: 'house-modern-01',
+    canonicalHouseId: null,
+  };
+  const houseScope = createEmbedAISessionScope(baseScope);
+  const firstScope = createEmbedAISessionScope({ ...baseScope, realEstateConceptId: first.concept.id });
+  const secondScope = createEmbedAISessionScope({ ...baseScope, realEstateConceptId: second.concept.id });
+  assert.equal(houseScope, 'dse::l02::house-modern-01');
+  assert.equal(new Set([houseScope, firstScope, secondScope]).size, 3);
+});
 
 describe('Runtime presentation ownership (ED-DA-01R)', () => {
   it('recommendation / FAQ / report preview project Terminal / AIContext only', () => {

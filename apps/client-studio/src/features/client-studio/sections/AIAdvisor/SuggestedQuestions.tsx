@@ -68,14 +68,16 @@ function FaqCaretIcon({ expanded }: { expanded: boolean }) {
   );
 }
 
-export function FaqTitle() {
+export function FaqTitle({ realEstate = false }: { readonly realEstate?: boolean } = {}) {
   return (
     <div className={`${FAQ_COLUMN_WIDTH_CLASS} relative z-10 m-0 shrink-0`}>
       <h2 className="m-0 text-base font-bold uppercase leading-none tracking-wide text-embed-foreground-primary">
         Otázky, které navazují na náš rozhovor
       </h2>
       <p className="mt-1.5 text-[13px] leading-relaxed text-embed-foreground-primary/60">
-        Vycházejí z vašich priorit a připravují vás na další společný krok.
+        {realEstate
+          ? 'Podrobnosti k domu, pozemku a lokalitě doplňují otázky podle vašich priorit.'
+          : 'Vycházejí z vašich priorit a připravují vás na další společný krok.'}
       </p>
     </div>
   );

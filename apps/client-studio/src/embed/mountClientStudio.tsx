@@ -5,6 +5,7 @@ import type { DecisionSessionRuntime } from '@embed-engine/runtime';
 import { ErrorBoundary } from '../components/ErrorBoundary';
 import { ClientStudioApp } from '../features/client-studio/ClientStudioApp';
 import { CLIENT_STUDIO_RELEASE } from '../features/client-studio/pilot/productionConfig';
+import { resolveRealEstateConcept } from '../features/client-studio/real-estate/catalog';
 import { setPresentationAssetBase } from '../features/client-studio/runtime/presentationAssetBase';
 import { ClientStudioSessionBoundary } from './ClientStudioSessionBoundary';
 
@@ -20,6 +21,8 @@ export type MountClientStudioOptions = {
    * Explicit Client House id. A Project-only id intentionally does not select a House.
    */
   readonly objectId?: string;
+  readonly presentation?: 'house' | 'real_estate';
+  readonly realEstateConceptId?: string;
   /**
    * Optional origin for `/media` and `/house-package` assets (no trailing slash).
    * Required when the host origin does not serve Client Studio public assets.
@@ -76,9 +79,16 @@ function resolveMountHouseId(objectId: string | undefined): string | null {
 export function mountClientStudio(
   options: MountClientStudioOptions,
 ): ClientStudioMountHandle {
-  const { runtime, assetBase, objectId } = options;
+  const { runtime, assetBase, objectId, presentation, realEstateConceptId } = options;
   const target = assertMountTarget(options.target);
-  const houseId = resolveMountHouseId(objectId);
+  const realEstateConcept =
+    presentation === 'real_estate'
+      ? resolveRealEstateConcept(realEstateConceptId ?? '')
+      : null;
+  if (presentation === 'real_estate' && realEstateConcept === null) {
+    throw new Error('Embed: real_estate requires a configured concept ID.');
+  }
+  const houseId = realEstateConcept?.house.id ?? resolveMountHouseId(objectId);
   const initialLandingOffsetPx = resolveInitialLandingOffsetPx(target);
 
   setPresentationAssetBase(assetBase);
@@ -91,6 +101,9 @@ export function mountClientStudio(
   target.dataset.clientStudioGeneration = CLIENT_STUDIO_RELEASE.generation;
   if (houseId !== null) {
     target.dataset.objectId = houseId;
+  }
+  if (realEstateConcept !== null) {
+    target.dataset.realEstateConcept = realEstateConcept.concept.id;
   }
   document.documentElement.dataset.clientStudioVersion =
     CLIENT_STUDIO_RELEASE.version;
@@ -109,6 +122,7 @@ export function mountClientStudio(
         <ClientStudioSessionBoundary>
           <ClientStudioApp
             runtime={runtime}
+            realEstateConcept={realEstateConcept}
             initialLandingOffsetPx={initialLandingOffsetPx}
           />
         </ClientStudioSessionBoundary>
@@ -129,6 +143,7 @@ export function mountClientStudio(
       delete target.dataset.clientStudioVersion;
       delete target.dataset.clientStudioGeneration;
       delete target.dataset.objectId;
+      delete target.dataset.realEstateConcept;
       target.replaceChildren();
     },
   };

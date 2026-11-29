@@ -225,6 +225,7 @@ type DecisionSessionRuntimeProviderProps = {
    * Runtime from Builder Package import (`projectBuilderImportToHousePackage`).
    */
   readonly runtime?: DecisionSessionRuntime;
+  readonly realEstateDemo?: boolean;
 };
 
 /**
@@ -257,6 +258,7 @@ function ExperienceReadyPublisher() {
 export function DecisionSessionRuntimeProvider({
   children,
   runtime: injectedRuntime,
+  realEstateDemo = false,
 }: DecisionSessionRuntimeProviderProps) {
   const runtimeRef = useRef<DecisionSessionRuntime | null>(injectedRuntime ?? null);
   const decisionSessionIdRef = useRef<string | null>(null);
@@ -281,7 +283,9 @@ export function DecisionSessionRuntimeProvider({
   }, []);
 
   /** CAP-PLAT-04h — Runtime bind House; package from House slice. */
-  const runtimeBinding = resolveRuntimeBinding();
+  const runtimeBinding = realEstateDemo
+    ? { workspaceBinding: null, canonicalBinding: null }
+    : resolveRuntimeBinding();
   const workspaceDraftBinding =
     isWorkspaceDraftContentUnavailable({
       runtimeContentAvailable:
@@ -631,7 +635,7 @@ export function DecisionSessionRuntimeProvider({
     return {
       experience: projectSynchronizedExperience(
         base,
-        getNormalizedBuilderHousePackageAssets(),
+        realEstateDemo ? undefined : getNormalizedBuilderHousePackageAssets(),
       ),
       ready: true,
       houseKnowledge:
@@ -696,6 +700,7 @@ export function DecisionSessionRuntimeProvider({
     injectedRuntime,
     loadedRuntimeBindingKey,
     packageReady,
+    realEstateDemo,
     requestedRuntimeBindingKey,
     revision,
   ]);

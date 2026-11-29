@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Krásné Pole L02 | CONIS</title>
+  <style>
+    body { margin: 0; background: #f7f6f4; }
+    .re-host { color: #001930; font: 1rem/1.55 Inter, system-ui, sans-serif; }
+    .re-top { width: min(72rem, calc(100% - 2rem)); margin: auto; padding: 1rem 0; }
+    .re-top a { color: #001930; text-underline-offset: .2em; }
+    .re-demo { display: inline-block; margin: 0 0 .65rem; color: #5c523b; font-weight: 650; }
+    .re-concept .re-demo { margin: 0 0 0 .85rem; }
+    .re-landing { padding-block: clamp(2rem, 8vw, 6rem); }
+    .re-landing h1 { margin: 0; font-size: clamp(2.25rem, 6vw, 4.5rem); line-height: 1.08; }
+    .re-landing p { max-width: 46ch; }
+    .re-layout { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+    .re-figure { margin: 0; color: #4b5660; font-size: .875rem; }
+    .re-figure img { display: block; width: 100%; height: auto; margin-bottom: .55rem; }
+    .re-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+    .re-links a {
+      box-sizing: border-box; flex: 1 1 13rem; max-width: 18rem;
+      padding: 1rem 1.15rem; background: #fff; border: 1px solid #a29b89;
+      font-weight: 650;
+    }
+    .re-top a:focus-visible { outline: 2px solid #001930; outline-offset: .25rem; }
+    @media (min-width: 52rem) {
+      .re-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header id="concept-header" class="re-host re-top re-concept" hidden>
+    <a href="./">← Lokalita Krásné Pole L02</a>
+    <span class="re-demo">Historická ukázka</span>
+  </header>
+  <main id="location" class="re-host re-top re-landing">
+    <div class="re-layout">
+      <div>
+        <p class="re-demo">Historická ukázka</p>
+        <h1>Krásné Pole L02</h1>
+        <p>Prohlédněte si dva prodané domy v realizované lokalitě ulice Podhájčí v Ostravě. Ukázka představuje domy a jejich osazení.</p>
+        <nav class="re-links" aria-label="Realitní koncepty">
+          <a href="?concept=l02-dum-001">Prohlédnout Dům 001</a>
+          <a href="?concept=l02-dum-002">Prohlédnout Dům 002</a>
+        </nav>
+      </div>
+      <figure class="re-figure">
+        <img src="./assets/l02-site-overview.webp" width="1600" height="905" alt="Pohled shora na oba domy, jejich zahrady a příjezd v Krásném Poli" loading="lazy">
+        <figcaption>Archivní vizualizace celé lokality. Zdroj: Domy s energií.</figcaption>
+      </figure>
+    </div>
+  </main>
+  <p id="concept-status" class="re-host re-top" role="status" hidden></p>
+  <div id="concept-experience"></div>
+  <script type="module">
+    const conceptId = new URLSearchParams(location.search).get("concept");
+    const conceptNames = new Map([
+      ["l02-dum-001", "Dům 001"],
+      ["l02-dum-002", "Dům 002"],
+    ]);
+    const status = document.getElementById("concept-status");
+    const conceptName = conceptNames.get(conceptId);
+
+    if (conceptId !== null && !conceptName) {
+      status.hidden = false;
+      status.textContent = "Tento koncept není v ukázce k dispozici.";
+    } else if (conceptName) {
+      document.title = `${conceptName} · Krásné Pole L02 | CONIS`;
+      document.getElementById("location").hidden = true;
+      document.getElementById("concept-header").hidden = false;
+      status.hidden = false;
+      status.textContent = "Načítáme prohlídku domu…";
+
+      try {
+        const response = await fetch("../embed/version.json", { cache: "no-cache" });
+        if (!response.ok) throw new Error("Embed release is unavailable");
+        const release = await response.json();
+        if (typeof release.fingerprint?.marker !== "string") {
+          throw new Error("Embed release marker is unavailable");
+        }
+        const bundle = new URL("../embed/embed.iife.js", location.href);
+        bundle.searchParams.set("v", release.fingerprint.marker);
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = bundle.href;
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+        window.Embed.mount({
+          mode: "inline",
+          target: "#concept-experience",
+          presentation: "real_estate",
+          realEstateConceptId: conceptId,
+        });
+        status.hidden = true;
+      } catch {
+        status.textContent = "Prohlídku se nepodařilo načíst. Zkuste stránku načíst znovu.";
+      }
+    }
+  </script>
+</body>
+</html>

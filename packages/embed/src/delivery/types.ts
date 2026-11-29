@@ -26,6 +26,9 @@ export type EmbedProductionMountOptions = {
   /** Launcher CTA element (Launcher Mode). Optional when `target` mounts Embed Hero. */
   readonly launcher?: string | HTMLElement;
   readonly objectId?: string;
+  /** Optional historical real-estate presentation backed by the concept catalog. */
+  readonly presentation?: "house" | "real_estate";
+  readonly realEstateConceptId?: string;
   /**
    * Base URL for Object / house-package media (no trailing slash).
    * On foreign partner hosts must be `https://conis.cz`.

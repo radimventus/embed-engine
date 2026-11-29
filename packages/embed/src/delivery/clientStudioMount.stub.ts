@@ -9,6 +9,8 @@ export type MountClientStudioOptions = {
   readonly target: HTMLElement;
   readonly runtime?: DecisionSessionRuntime;
   readonly objectId?: string;
+  readonly presentation?: "house" | "real_estate";
+  readonly realEstateConceptId?: string;
   readonly assetBase?: string;
 };
 

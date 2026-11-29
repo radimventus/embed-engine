@@ -90,6 +90,9 @@ export function mount(options: EmbedMountOptions): void {
     const assetBase = resolveProductionAssetBase(options.assetBase);
 
     if (mode === "launcher") {
+      if (options.presentation === "real_estate") {
+        throw new Error("Embed.mount: real_estate requires inline or standalone mode.");
+      }
       const trigger = resolveLauncherTrigger(options);
       const heroHost = resolveOptionalTarget(options);
       if (trigger === undefined && heroHost === undefined) {
@@ -112,6 +115,8 @@ export function mount(options: EmbedMountOptions): void {
     const session = bootstrapClientStudioDelivery(host, {
       objectId: options.objectId,
       assetBase,
+      presentation: options.presentation,
+      realEstateConceptId: options.realEstateConceptId,
     });
     setActiveSession(session);
     return;

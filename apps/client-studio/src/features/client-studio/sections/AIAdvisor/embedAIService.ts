@@ -22,11 +22,13 @@ export function createEmbedAISessionScope(input: {
   readonly projectId: string | null;
   readonly runtimeHouseId: string | null;
   readonly canonicalHouseId: string | null;
+  readonly realEstateConceptId?: string;
 }): string {
   return [
     input.companyId ?? 'unknown-company',
     input.projectId ?? 'unknown-project',
     input.runtimeHouseId ?? input.canonicalHouseId ?? 'unknown-house',
+    ...(input.realEstateConceptId === undefined ? [] : ['real-estate', input.realEstateConceptId]),
   ].join('::');
 }
 

@@ -6,6 +6,7 @@ import { canonicalHouseKnowledgeEntries } from '@embed-engine/object-house';
 import { SECTION_SURFACE_CLASS } from '../../section-surface';
 import { useDecisionSessionRuntime } from '../../runtime/DecisionSessionRuntimeProvider';
 import { useDecisionContext } from '../../runtime/useDecisionContext';
+import { useRealEstateConcept } from '../../real-estate/RealEstateContext';
 import { PILOT_SECTION_IDS } from '../../pilot/pilotVocabulary';
 import {
   categorizeAiQuestion,
@@ -33,6 +34,7 @@ import {
 } from './experiencePresentation';
 import { InputBar } from './InputBar';
 import { SectionHeader } from './SectionHeader';
+import { createRealEstateAdvisorContext } from './realEstateAdvisorContext';
 import {
   DECISION_TOPIC_CHAT_EVENT,
   decisionTopicChatPrompt,
@@ -68,6 +70,11 @@ export function AIAdvisor() {
   } = useDecisionSessionRuntime();
   const decision = useDecisionContext();
   const analytics = useOptionalDecisionAnalytics();
+  const realEstate = useRealEstateConcept();
+  const realEstateAdvisor = useMemo(
+    () => realEstate === null ? null : createRealEstateAdvisorContext(realEstate),
+    [realEstate],
+  );
   const ai = experience.context.decision.ai;
   const priorityIds = experience.context.decision.priorityIds;
   const aiSessionScope = useMemo(
@@ -77,20 +84,23 @@ export function AIAdvisor() {
         projectId: analyticsScope?.projectId ?? null,
         runtimeHouseId: analyticsScope?.houseId ?? null,
         canonicalHouseId: chatHouseKnowledge?.canonicalHouseId ?? null,
+        realEstateConceptId: realEstate?.concept.id,
       }),
-    [analyticsScope, chatHouseKnowledge?.canonicalHouseId],
+    [analyticsScope, chatHouseKnowledge?.canonicalHouseId, realEstate?.concept.id],
   );
-  const faqItems = useMemo(
-    () =>
-      houseKnowledge !== null && houseKnowledge.priorityFaq.length > 0
-        ? faqItemsFromCanonicalHouseKnowledge(houseKnowledge)
-        : faqItemsForExperience({ ai, priorityIds }),
-    [ai, houseKnowledge, priorityIds],
-  );
-  const openingText = useMemo(
-    () => advisorOpeningForExperience({ ai, priorityIds }),
-    [ai, priorityIds],
-  );
+  const faqItems = useMemo(() => {
+    if (realEstateAdvisor !== null) {
+      // Keep priority coaching but omit facts from the legacy house package.
+      return [...realEstateAdvisor.faq, ...faqItemsForExperience({ ai, priorityIds })];
+    }
+    return houseKnowledge !== null && houseKnowledge.priorityFaq.length > 0
+      ? faqItemsFromCanonicalHouseKnowledge(houseKnowledge)
+      : faqItemsForExperience({ ai, priorityIds });
+  }, [ai, houseKnowledge, priorityIds, realEstateAdvisor]);
+  const openingText = useMemo(() => {
+    const opening = advisorOpeningForExperience({ ai, priorityIds });
+    return realEstateAdvisor === null ? opening : `${opening}\n\n${realEstateAdvisor.opening}`;
+  }, [ai, priorityIds, realEstateAdvisor]);
   const [inputValue, setInputValue] = useState('');
   const [messages, setMessages] = useState<Message[]>(() => [
     createAssistantSeed(openingText),
@@ -182,7 +192,7 @@ export function AIAdvisor() {
         const result = await getEmbedAIService(aiSessionScope).sendMessage({
           message: text,
           decision,
-          object:
+          object: realEstateAdvisor?.object ?? (
             chatHouseKnowledge === null
               ? undefined
               : {
@@ -193,7 +203,7 @@ export function AIAdvisor() {
                         ? `${text} ${messages.filter(message => message.role === 'user').at(-1)?.text ?? ''}`
                         : text),
                   },
-                },
+                }),
         });
 
         setMessages((current) =>
@@ -255,7 +265,7 @@ export function AIAdvisor() {
     >
       <div className={AI_ADVISOR_GRID_CLASS}>
         <div className={AI_ADVISOR_FAQ_COLUMN_CELL_CLASS}>
-          <FaqTitle />
+          <FaqTitle realEstate={realEstateAdvisor !== null} />
           <FaqList
             items={faqItems}
             onQuestionSelect={handleQuestionSelect}

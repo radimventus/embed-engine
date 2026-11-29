@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { DecisionSessionRuntime } from "@embed-engine/runtime";
 
 import { AppShell } from "../../components/layout/AppShell";
@@ -10,6 +10,9 @@ import { decisionJourneyScenes } from "./foundation/decisionJourney";
 import { LegacyCommandRuntimeHost } from "./legacy/LegacyCommandRuntimeHost";
 import { isLegacyCommandRuntimeEnabled } from "./legacy/isLegacyCommandRuntimeEnabled";
 import { DecisionSessionRuntimeProvider } from "./runtime/DecisionSessionRuntimeProvider";
+import { createRealEstateRuntime } from "./real-estate/createRealEstateRuntime";
+import type { RealEstateContext } from "./real-estate/catalog";
+import { RealEstateConceptContext } from "./real-estate/RealEstateContext";
 
 type ClientStudioAppProps = {
   /**
@@ -17,6 +20,7 @@ type ClientStudioAppProps = {
    * When omitted (standalone SPA), the Provider creates the Runtime once.
    */
   readonly runtime?: DecisionSessionRuntime;
+  readonly realEstateConcept?: RealEstateContext | null;
   readonly initialLandingOffsetPx?: number;
 };
 
@@ -28,9 +32,14 @@ type ClientStudioAppProps = {
  */
 export function ClientStudioApp({
   runtime,
+  realEstateConcept = null,
   initialLandingOffsetPx = 0,
 }: ClientStudioAppProps = {}) {
   const [legacyEnabled] = useState(() => isLegacyCommandRuntimeEnabled());
+  const realEstateRuntime = useMemo(
+    () => realEstateConcept === null ? undefined : createRealEstateRuntime(realEstateConcept),
+    [realEstateConcept],
+  );
   const [activeSceneId, setActiveSceneId] = useState<string | null>(
     () => decisionJourneyScenes()[0]?.id ?? null,
   );
@@ -41,13 +50,16 @@ export function ClientStudioApp({
         .map((scene) => scene.id),
   );
 
-  if (legacyEnabled) {
+  if (legacyEnabled && realEstateConcept === null) {
     return <LegacyCommandRuntimeHost />;
   }
 
   return (
-    <DecisionSessionRuntimeProvider runtime={runtime}>
-      <>
+    <RealEstateConceptContext.Provider value={realEstateConcept}>
+      <DecisionSessionRuntimeProvider
+        runtime={realEstateRuntime ?? runtime}
+        realEstateDemo={realEstateConcept !== null}
+      >
         <AppShell
           sidebar={
             <ClientStudioSidebar
@@ -65,7 +77,7 @@ export function ClientStudioApp({
             onVisibleSceneIdsChange={setVisibleSceneIds}
           />
         </AppShell>
-      </>
-    </DecisionSessionRuntimeProvider>
+      </DecisionSessionRuntimeProvider>
+    </RealEstateConceptContext.Provider>
   );
 }

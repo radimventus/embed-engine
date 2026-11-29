@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { resolvePublicAssetUrl } from '../../runtime/presentationAssetBase';
 import { useDecisionSessionRuntime } from '../../runtime/DecisionSessionRuntimeProvider';
 import { evidenceLog } from '../../runtime/runtimeEvidence';
+import { useRealEstateConcept } from '../../real-estate/RealEstateContext';
 
 /**
  * Right two-thirds — photography plane (Morning Baseline reference).
@@ -11,6 +12,7 @@ import { evidenceLog } from '../../runtime/runtimeEvidence';
  */
 export function HeroImage() {
   const { experience } = useDecisionSessionRuntime();
+  const realEstate = useRealEstateConcept();
   const heroSrc = resolvePublicAssetUrl(
     experience.context.hero.primaryMediaUrl ?? experience.context.hero.heroMedia?.url ?? '',
   );
@@ -30,6 +32,21 @@ export function HeroImage() {
       eyebrow: experience.context.hero.eyebrow,
     });
   }, [experience.context.hero, heroSrc]);
+
+  if (realEstate !== null) {
+    const image = realEstate.concept.hero;
+    return (
+      <img
+        className="h-full min-h-0 w-full min-w-0 object-cover"
+        data-testid="real-estate-hero-image"
+        src={resolvePublicAssetUrl(image.src)}
+        width={image.width}
+        height={image.height}
+        alt={image.alt}
+        fetchPriority="high"
+      />
+    );
+  }
 
   return (
     <section

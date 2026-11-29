@@ -41,6 +41,8 @@ import { PriorityExperienceProvider } from "./sections/PriorityEngine/PriorityEx
 import { SpatialTerminal } from "./sections/SpatialTerminal/SpatialTerminal";
 import { prepareInitialScrollMedia } from "./sections/MediaExplorer/initialScrollMediaReadiness";
 import { WalkthroughProvider } from "../walkthrough";
+import { useRealEstateConcept } from "./real-estate/RealEstateContext";
+import { RealEstateContact, RealEstatePlotSection } from "./real-estate/RealEstateSections";
 import { PILOT_FLAGS, PILOT_SECTION_IDS } from "./pilot/pilotVocabulary";
 import {
   CLIENT_STUDIO_WELCOME_BRIDGE_CONFIG,
@@ -81,11 +83,12 @@ export function ClientStudioPage({
   onVisibleSceneIdsChange,
 }: ClientStudioPageProps) {
   void initialLandingOffsetPx;
+  const realEstate = useRealEstateConcept();
   const scenes = decisionJourneyScenes();
   const [revealedSceneCount, setRevealedSceneCount] = useState(1);
   const [initialLandingSceneId, setInitialLandingSceneId] = useState<
     string | null
-  >(PILOT_SECTION_IDS.socialProof);
+  >(realEstate === null ? PILOT_SECTION_IDS.socialProof : null);
   const initialLandingCanonicalOffsetPx = 20;
   const [pendingSceneId, setPendingSceneId] = useState<string | null>(null);
   const [pendingSceneScrollOffsetPx, setPendingSceneScrollOffsetPx] =
@@ -545,7 +548,7 @@ export function ClientStudioPage({
     <DecisionAnalyticsProvider>
       <SocialProofFeedProvider>
         <RuntimeBootstrapGate>
-          <BuilderPreviewPersonaApplicator />
+          {realEstate === null ? <BuilderPreviewPersonaApplicator /> : null}
           <WalkthroughProvider>
             <GuidedJourneyRoot snapEnabled={false} />
             <JourneySurfaceObserver />
@@ -582,6 +585,7 @@ export function ClientStudioPage({
                 >
                   <Hero />
                   <ChapterSpacer />
+                  {realEstate !== null ? <RealEstatePlotSection /> : null}
                   <SpatialTerminal />
                 </JourneySceneFrame>
                 {revealedSceneCount >= 2 ? (
@@ -629,17 +633,19 @@ export function ClientStudioPage({
                     pinFooterToBottom={false}
                     standardDesktopGap
                   >
-                    <AuditLeadCapture
-                      onBack={() => unlockScene(scenes[2]!.id)}
-                    />
+                    {realEstate === null ? (
+                      <AuditLeadCapture onBack={() => unlockScene(scenes[2]!.id)} />
+                    ) : (
+                      <RealEstateContact onBack={() => unlockScene(scenes[2]!.id)} />
+                    )}
                   </JourneySceneFrame>
                 ) : null}
-                <AmbientSocialProof
+                {realEstate === null ? <AmbientSocialProof
                   enabled={!isSceneTransitioning}
                   journeyHasLeftMain={
                     activeSceneId !== scenes[0]?.id || revealedSceneCount > 1
                   }
-                />
+                /> : null}
               </div>
             </DesktopCanvas>
           </WalkthroughProvider>

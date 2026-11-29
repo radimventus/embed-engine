@@ -22,6 +22,7 @@ import { PriorityRacioBridge } from "./PriorityRacioBridge";
 import { SectionHeader } from "./SectionHeader";
 import { SECTION_SURFACE_CLASS } from "../../section-surface";
 import { useDecisionSessionRuntime } from "../../runtime/DecisionSessionRuntimeProvider";
+import { useRealEstateConcept } from "../../real-estate/RealEstateContext";
 
 const RACIO_BRIDGE_DELAY_MS = 10_000;
 
@@ -52,6 +53,7 @@ function PriorityEngineContent({
   const { cards, categories, setImportance, toggleCard, minimumMet } =
     usePriorityExperience();
   const { experience } = useDecisionSessionRuntime();
+  const realEstate = useRealEstateConcept();
   const context = useDecisionContext();
   const { phase } = usePriorityConversationContext();
   const terminalId = experience.context.decision.terminal.id;
@@ -90,6 +92,12 @@ function PriorityEngineContent({
         className={`relative scroll-mt-header ${SECTION_SURFACE_CLASS} mobile:overflow-visible ${PRIORITY_ENGINE_SECTION_HORIZONTAL_PADDING_CLASS} ${PRIORITY_ENGINE_SECTION_BOTTOM_OFFSET_CLASS}`}
       >
         <SectionHeader />
+        {realEstate !== null ? (
+          <p className="mb-4 text-sm text-embed-foreground-primary">
+            Při výběru zvažte i zahradu, přístup a okolí lokality {realEstate.location.title}.
+            Vybrané priority můžete s poradcem projít u konceptu {realEstate.house.title}.
+          </p>
+        ) : null}
         <div className="grid grid-cols-[52fr_48fr] items-start gap-section mobile:grid-cols-1 mobile:gap-5">
           <PriorityCards
             cards={cards}

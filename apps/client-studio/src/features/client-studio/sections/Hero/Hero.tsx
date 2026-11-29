@@ -4,6 +4,7 @@ import { HeroSurface } from './HeroSurface';
 import { SocialProof } from './SocialProof';
 import { SECTION_SURFACE_CLASS } from '../../section-surface';
 import { PILOT_SECTION_IDS } from '../../pilot/pilotVocabulary';
+import { useRealEstateConcept } from '../../real-estate/RealEstateContext';
 
 /**
  * Opening Decision Surface — Object Discovery (CSCB-02 / SR-002).
@@ -13,6 +14,7 @@ import { PILOT_SECTION_IDS } from '../../pilot/pilotVocabulary';
  * SSOT: docs/architecture/HERO-V1-FREEZE.md
  */
 export function Hero() {
+  const realEstate = useRealEstateConcept();
   return (
     <section
       id={PILOT_SECTION_IDS.hero}
@@ -26,7 +28,17 @@ export function Hero() {
           <HeroImage />
         </div>
       </HeroSurface>
-      <SocialProof />
+      {realEstate === null ? (
+        <SocialProof />
+      ) : (
+        <p
+          id={PILOT_SECTION_IDS.socialProof}
+          tabIndex={-1}
+          className="m-0 border-t border-embed-border-default bg-white px-section py-3 text-sm"
+        >
+          Historická realizace · referenční ukázka
+        </p>
+      )}
     </section>
   );
 }

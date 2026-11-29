@@ -71,15 +71,22 @@ export function resolveClientHouseId(
  */
 export function bootstrapClientStudioDelivery(
   host: HTMLElement,
-  options: Pick<EmbedProductionMountOptions, "objectId" | "assetBase">,
+  options: Pick<
+    EmbedProductionMountOptions,
+    "objectId" | "assetBase" | "presentation" | "realEstateConceptId"
+  >,
 ): ClientStudioDeliverySession {
   ensureClientStudioStyles();
 
-  const objectId = resolveClientHouseId(options.objectId);
+  const objectId = options.presentation === "real_estate"
+    ? undefined
+    : resolveClientHouseId(options.objectId);
   const handle = mountClientStudio({
     target: host,
     objectId,
     assetBase: options.assetBase,
+    presentation: options.presentation,
+    realEstateConceptId: options.realEstateConceptId,
   });
 
   return {
@@ -87,7 +94,7 @@ export function bootstrapClientStudioDelivery(
     host,
     root: handle.rootElement,
     styleElement: document.createElement("style"),
-    objectId,
+    objectId: handle.rootElement.dataset.objectId ?? "",
     getDeliveryState: handle.getDeliveryState,
     dispose: () => {
       handle.dispose();
