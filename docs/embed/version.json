@@ -4,12 +4,12 @@
   "apiVersion": "0.1.0",
   "freeze": "Architecture Freeze v0.1",
   "fingerprint": {
-    "commit": "cf312368",
-    "builtAt": "2026-10-16T12:46:56Z",
+    "commit": "5e48275d",
+    "builtAt": "2026-11-29T11:47:50Z",
     "runtimeSource": "builder-package/projectBuilderImportToHousePackage",
-    "marker": "EMBED_RUNTIME_BUILD:cf312368@2026-10-16T12:46:56Z",
-    "iifeSha256": "cea60bda8051ad813d215a011032b3544c53a8bdb3761c8bd70bc98748791e74",
-    "esmSha256": "83877ba9efa6aec8da5d2031275b45cc2739670a3f2f60a055437921fa33ef0e"
+    "marker": "EMBED_RUNTIME_BUILD:5e48275d@2026-11-29T11:47:50Z",
+    "iifeSha256": "2d62e61b413e9b5c3af2b447be2d7a27e6c9e3eeebda69952c3ee63a2fb0ce4e",
+    "esmSha256": "4cfa23911280e87b6989566ea209306222eac485070bc2aefd6aa407faeca141"
   },
   "artifacts": {
     "esm": "embed.es.js",

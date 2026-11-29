@@ -26,5 +26,5 @@ export declare function resolveClientHouseId(objectId: string | undefined): stri
  * (`ensureBuilderPackageBootstrapped` → `projectBuilderImportToHousePackage`) — same as
  * standalone Client Studio.
  */
-export declare function bootstrapClientStudioDelivery(host: HTMLElement, options: Pick<EmbedProductionMountOptions, "objectId" | "assetBase">): ClientStudioDeliverySession;
+export declare function bootstrapClientStudioDelivery(host: HTMLElement, options: Pick<EmbedProductionMountOptions, "objectId" | "assetBase" | "presentation" | "realEstateConceptId">): ClientStudioDeliverySession;
 //# sourceMappingURL=mountClientStudioDelivery.d.ts.map
