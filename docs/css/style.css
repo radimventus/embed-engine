@@ -1772,3 +1772,11 @@ header {
     margin-top:24px;
   }
 }
+
+/* Homepage video and introductory typography — 2026-12-10. */
+.positioning .core-value__inner,.hero-video__inner{width:min(1280px,calc(100% - 96px));max-width:1280px;padding-inline:0;margin-inline:auto}
+.positioning__perex{max-width:none;width:100%;font-size:26px;line-height:1.65}
+.positioning__perex-primary{white-space:normal}
+.positioning__headline{font-size:clamp(42px,5vw,74px);line-height:1.1;text-wrap:balance}
+@media(max-width:800px){.positioning .core-value__inner,.hero-video__inner{width:calc(100% - 40px)}}
+@media(max-width:760px){.positioning__perex{font-size:18px;line-height:1.65}.positioning__headline{font-size:clamp(40px,11.3vw,56px)}}
