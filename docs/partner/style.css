@@ -12,6 +12,8 @@
 
 .hero-heading p{color:var(--navy)}.hero-heading p strong{color:var(--gold)}
 
-@media(min-width:801px){#princip .split{align-items:start}#princip .concept-original{margin-top:calc(215px * 640 / 998 + 25px)}}
+@media(min-width:801px){#princip .split{align-items:start}#princip .concept-original{margin-top:0}}
 
 .button{font-size:17.6px}@media(max-width:800px){.button{font-size:15.4px}}
+
+.hero-subheadline{max-width:1080px;margin-top:30px;font-size:24px;line-height:1.5;font-weight:600;letter-spacing:-.02em;color:var(--navy)}.hero-subheadline strong{color:var(--gold)}@media(max-width:800px){.hero-subheadline{font-size:20px;margin-top:24px}}
