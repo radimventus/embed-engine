@@ -28,3 +28,8 @@
 
 /* Square thumbnails, original gallery composition, transparent preview. */
 .photo-gallery .photo-link{border-radius:32px}.photo-gallery .photo-link img{aspect-ratio:1}.photo-gallery[aria-label="Galerie projektu Krásné Pole"]{grid-template-columns:repeat(3,minmax(0,1fr))}.image-dialog{background:transparent;box-shadow:none;border-radius:0}.image-close{background:rgba(0,0,0,.4);border-color:rgba(255,255,255,.7)}.image-close:hover{background:rgba(0,0,0,.7)}@media(max-width:800px){.photo-gallery .photo-link{border-radius:24px}.photo-gallery[aria-label="Galerie projektu Krásné Pole"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Author profile: secondary to the offer and immediately before the meeting. */
+.author-section{padding:64px 0}.author-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:64px;align-items:start}.author-portrait{display:block;width:100%;height:auto;border-radius:32px}.author-copy{max-width:860px}.author-copy h2{font-size:clamp(32px,3vw,42px);margin:0 0 22px}.author-copy p{margin:0 0 18px;font-size:20px;line-height:1.65}.author-copy .author-more{font-size:17px;margin:24px 0 0}.author-more a{color:inherit;text-decoration:underline;text-underline-offset:4px}.author-more a:hover{color:#8f7021}.meeting-assurance{font-size:20px;line-height:1.65}@media(max-width:800px){.author-section{padding:45px 0}.author-layout{grid-template-columns:1fr;gap:28px}.author-portrait{width:200px;border-radius:28px}.author-copy p,.meeting-assurance{font-size:18px}.author-copy .author-more{font-size:16px}}
+
+.author-copy h2{font-size:27px;color:var(--gold)}@media(max-width:800px){.author-copy h2{font-size:23px}}
