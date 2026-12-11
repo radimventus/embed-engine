@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fast.wistia.com" crossorigin>
   <link rel="dns-prefetch" href="https://fast.wistia.com">
 
-  <link rel="stylesheet" href="css/style.css?v=20261211-closing">
+  <link rel="stylesheet" href="css/style.css?v=20261211-quiz-instruction">
   <script src="https://fast.wistia.com/player.js" async></script>
   <script src="https://fast.wistia.com/embed/exw1j8nm3p.js" async type="module"></script>
 </head>
@@ -422,6 +422,7 @@
 
           <div class="quiz-question" aria-live="polite">
             <h3 id="questionTitle"></h3>
+            <p id="questionInstruction" class="lead quiz-instruction" hidden></p>
             <div id="answers" role="group" aria-labelledby="questionTitle"></div>
           </div>
         </div>
@@ -508,7 +509,7 @@
   </main>
 
   <script src="js/app.js" defer></script>
-  <script src="js/quiz.js" defer></script>
+  <script src="js/quiz.js?v=20261211-quiz-instruction" defer></script>
   <script src="js/lead.iife.js" defer></script>
   <script src="js/lead.js" defer></script>
 </body>

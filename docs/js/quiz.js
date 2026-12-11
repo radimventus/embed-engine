@@ -10,6 +10,7 @@ const questions = [
       "Představte si, že by váš současný web přiváděl více připravených zájemců.",
       { text: "Kolik nových domů byste chtěli ročně prodat navíc?", gold: true }
     ],
+    instruction: "Vyberte jednu z možností a pokračujte:",
     answers: ["do 5", "5–15", "15–40", "více než 40"]
   },
   {
@@ -53,6 +54,7 @@ let current = 0;
 const userAnswers = {};
 
 const titleEl = document.getElementById("questionTitle");
+const instructionEl = document.getElementById("questionInstruction");
 const answersEl = document.getElementById("answers");
 const progressEl = document.getElementById("progressBar");
 const progressTrack = document.getElementById("progressTrack");
@@ -92,6 +94,15 @@ function render() {
 
   const currentQ = questions[current];
   renderQuestionTitle(currentQ.title);
+  if (instructionEl) {
+    instructionEl.textContent = currentQ.instruction ?? "";
+    instructionEl.hidden = !currentQ.instruction;
+    if (currentQ.instruction) {
+      answersEl.setAttribute("aria-describedby", instructionEl.id);
+    } else {
+      answersEl.removeAttribute("aria-describedby");
+    }
+  }
   answersEl.replaceChildren();
 
   currentQ.answers.forEach((answerText, index) => {

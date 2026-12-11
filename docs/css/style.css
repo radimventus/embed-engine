@@ -685,6 +685,15 @@ CLOSING — one continuous finale
   text-align: center;
 }
 
+.quiz-question h3:has(+ .quiz-instruction:not([hidden])) {
+  margin-bottom: 12px;
+}
+
+.quiz-instruction {
+  margin: 0 auto 12px;
+  text-align: center;
+}
+
 .answer {
   padding: 26px 32px;
   border: 0;
