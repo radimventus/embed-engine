@@ -588,7 +588,8 @@ EXCLUSIVE, PAUSE & QUESTIONS
 }
 
 .closing-lead {
-  margin-top: 24px;
+  max-width: 828px;
+  margin: 24px auto 0;
 }
 
 /************************************************
@@ -649,6 +650,10 @@ CLOSING — one continuous finale
 
 .closing-intro {
   padding: 24px 0 40px;
+}
+
+.closing-intro .narrow-center {
+  max-width: 874px;
 }
 
 .quiz-section {
