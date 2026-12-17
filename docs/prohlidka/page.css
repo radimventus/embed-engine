@@ -82,7 +82,7 @@ body { font: 20px/1.65 Inter, sans-serif; }
 .media-dialog::backdrop { background: #061423da; }
 .dialog-bar { position: relative; min-height: 56px; padding: .35rem 66px .35rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: .45rem; }
 .dialog-bar h2 { font-size: 1.1rem; margin: 0; }
-.dialog-bar a, .dialog-bar button, .gallery-nav button { color: white; background: transparent; border: 1px solid currentColor; padding: .5rem .75rem; border-radius: 4px; cursor: pointer; }
+.dialog-bar a, .dialog-bar button { color: white; background: transparent; border: 1px solid currentColor; padding: .5rem .75rem; border-radius: 4px; cursor: pointer; }
 .dialog-bar .image-close {
   position: absolute;
   right: 10px;
@@ -106,7 +106,28 @@ body { font: 20px/1.65 Inter, sans-serif; }
 .video-frame { height: min(78dvh, 53.4vw); }
 .gallery-photo { display: block; width: 100%; height: min(72dvh, 64vw); object-fit: contain; }
 .dialog-photo { display: block; width: 100%; height: auto; max-height: 80dvh; object-fit: contain; }
-.gallery-nav { display: flex; justify-content: center; align-items: center; padding: .5rem; gap: 1rem; }
+.gallery-stage { position: relative; }
+.gallery-count { display: block; padding: .5rem; text-align: center; }
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0 0 4px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 50%;
+  background: rgb(11 36 60 / 90%);
+  color: white;
+  font: 32px/1 Inter, sans-serif;
+  cursor: pointer;
+}
+.gallery-arrow:hover { background: var(--gold); color: var(--navy); }
+.gallery-arrow:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.gallery-prev { left: clamp(6px, 2vw, 24px); }
+.gallery-next { right: clamp(6px, 2vw, 24px); }
 body:has(.media-dialog[open]) { overflow: hidden; }
 @media (max-width: 900px) {
   body { font-size: 18px; }

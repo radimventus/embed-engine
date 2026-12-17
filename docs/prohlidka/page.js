@@ -1,5 +1,5 @@
 const tourUrl = document.querySelector('[data-tour-link]').href;
-const mediaId = 'j2beugjxhk';
+const mediaId = 'o94bvwytqs';
 const gallery = ['01', '02', '03', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22'];
 const dialog = document.querySelector('.media-dialog');
 const dialogTitle = dialog.querySelector('h2');
@@ -53,11 +53,12 @@ function makeFrame(src, title, className) {
 function makeGallery() {
   const root = document.createElement('div');
   const photo = document.createElement('img');
-  const nav = document.createElement('div');
+  const stage = document.createElement('div');
   const count = document.createElement('span');
   let index = 0;
   photo.className = 'gallery-photo';
-  nav.className = 'gallery-nav';
+  stage.className = 'gallery-stage';
+  count.className = 'gallery-count';
   count.setAttribute('aria-live', 'polite');
   function show() {
     photo.src = '../reference-house/assets/media/gallery/' + gallery[index] + '.webp';
@@ -68,13 +69,15 @@ function makeGallery() {
     index = (index + direction + gallery.length) % gallery.length;
     show();
   }
-  for (const [label, direction] of [['Předchozí', -1], ['Další', 1]]) {
+  stage.append(photo);
+  for (const [label, arrow, direction] of [['Předchozí snímek', '‹', -1], ['Další snímek', '›', 1]]) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = label;
+    button.className = direction === -1 ? 'gallery-arrow gallery-prev' : 'gallery-arrow gallery-next';
+    button.setAttribute('aria-label', label);
+    button.textContent = arrow;
     button.addEventListener('click', () => step(direction));
-    nav.append(button);
-    if (direction === -1) nav.append(count);
+    stage.append(button);
   }
   function handleKey(event) {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -84,7 +87,7 @@ function makeGallery() {
   }
   dialog.addEventListener('keydown', handleKey);
   dialog.addEventListener('close', () => dialog.removeEventListener('keydown', handleKey), { once: true });
-  root.append(photo, nav);
+  root.append(stage, count);
   show();
   return root;
 }
