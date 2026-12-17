@@ -43,6 +43,7 @@
 .navlinks { font-size: 20px; }
 .navlinks .nav-cta { font-size: 19.2px !important; }
 .result-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.design-visual img { object-position: 70% center; }
 .system-preview .system-capture { display: block; width: 100%; height: auto; border-radius: 4px; }
 @font-face { font-family: Inter; src: url("../partner/assets/Inter-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Inter; src: url("../partner/assets/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
