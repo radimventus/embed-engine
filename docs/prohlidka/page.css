@@ -47,6 +47,20 @@
 .image-preview:focus-visible { outline: 3px solid #d8b77e; outline-offset: 4px; }
 .design-visual img { display: block; object-position: 70% center; }
 .system-preview .system-capture { display: block; width: 100%; height: auto; border-radius: 4px; }
+.system-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 10px 16px;
+  border-radius: 3px;
+  background: var(--navy);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+}
+.system-cta:hover, .system-cta:focus-visible { background: var(--gold); color: var(--navy); }
+.system-cta:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
 @media (min-width: 901px) {
   .design-grid { grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); gap: clamp(36px, 4vw, 60px); }
   .design-heading-line { white-space: nowrap; }
