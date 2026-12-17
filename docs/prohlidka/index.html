@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONIS Prohlídka – 3D prezentace typových domů</title>
+<meta name="description" content="Z typového domu vytvoříme interaktivní 3D prohlídku, fotorealistické vizualizace a prezentační video.">
+<style>
+:root{--navy:#081725;--navy2:#10273a;--gold:#b59b64;--gold-light:#e4d7b6;--ink:#17232a;--muted:#6b7580;--cream:#f6f5f1;--line:#e4e6e5;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--cream);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}button,input,textarea{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}img,video{display:block;max-width:100%}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #d6bd7e;outline-offset:3px}
+.topbar{height:74px;padding:0 clamp(22px,6.3vw,110px);position:absolute;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;color:#fff;border-bottom:1px solid #ffffff25}.logo{letter-spacing:.30em;font-weight:650;font-size:23px;white-space:nowrap}.logo em{font-style:normal;color:var(--gold-light)}.brand-side{display:flex;align-items:center;gap:26px}.mini-tag{letter-spacing:.22em;text-transform:uppercase;font-size:9px;color:#ffffffa8}.navlinks{display:flex;align-items:center;gap:30px;font-size:12px;color:#f1f3f4c7}.navlinks a:hover{color:#fff}.nav-cta{padding:12px 19px!important;border:1px solid #e4d7b680;border-radius:3px;color:#fff!important}
+.hero{position:relative;min-height:790px;height:min(890px,100vh);background:#16222b;display:flex;align-items:flex-end;overflow:hidden;color:#fff}.hero-media{position:absolute;inset:0}.hero-media video{width:100%;height:100%;object-fit:cover;filter:saturate(.90) brightness(.77)}.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,17,29,.92) 0%,rgba(4,17,29,.62) 43%,rgba(4,17,29,.07) 95%),linear-gradient(0deg,rgba(4,17,29,.78),transparent 40%)}.hero-inner{position:relative;z-index:2;width:100%;max-width:1560px;margin:0 auto;padding:175px clamp(22px,6.3vw,110px) 118px}.eyebrow{display:flex;gap:12px;align-items:center;text-transform:uppercase;letter-spacing:.24em;font-size:11px;font-weight:700;color:var(--gold-light)}.eyebrow:before{content:"";width:30px;height:1px;background:var(--gold)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(47px,5.9vw,92px);font-weight:480;line-height:1.04;letter-spacing:-.052em;max-width:1070px;margin:28px 0 25px}h1 span{display:block;color:#e5cf9d}h1 .line2{font-size:.64em;letter-spacing:-.035em;font-weight:430;margin-top:12px;color:#fff}.hero-lede{font-size:clamp(16px,1.35vw,20px);line-height:1.75;color:#edf0f0b5;max-width:585px;margin-bottom:32px}.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;padding:16px 23px;font-size:13px;font-weight:700;border-radius:3px;letter-spacing:.015em;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px)}.btn-gold{background:#d6bf89;border:1px solid #d6bf89;color:#17212a}.btn-outline{background:#ffffff0b;border:1px solid #ffffff77;color:#fff}.arr{font-size:20px;font-weight:300}.hero-note{position:absolute;right:clamp(22px,6.3vw,110px);bottom:33px;z-index:3;font-size:10px;color:#ffffff99;letter-spacing:.10em}.hero-scroll{position:absolute;left:clamp(22px,6.3vw,110px);bottom:36px;font-size:10px;letter-spacing:.18em;color:#ffffffb8;z-index:3}.hero-scroll span{padding-left:12px}
+.wrap{max-width:1410px;padding:0 clamp(22px,6.3vw,95px);margin:0 auto}.section{padding:110px 0}.section-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:43px}.kicker{color:#9e865a;letter-spacing:.22em;text-transform:uppercase;font-size:10px;font-weight:800;margin-bottom:18px}.section h2{font-size:clamp(37px,4.2vw,61px);letter-spacing:-.048em;line-height:1.09;font-weight:470;margin-bottom:0}.section-intro .side{color:var(--muted);max-width:360px;line-height:1.75;font-size:15px}.section .sub{font-size:16px;line-height:1.85;color:var(--muted)}
+.demo{background:#f8f8f5}.demo-stage{position:relative;background:#081827;border-radius:8px;overflow:hidden;min-height:580px;box-shadow:0 18px 65px #12283a15}.demo-stage img{width:100%;height:580px;object-fit:cover;filter:saturate(.89)}.demo-stage:after{content:"";inset:0;position:absolute;pointer-events:none;background:linear-gradient(0deg,#071421dd,transparent 30%,#06142455)}.demo-top{position:absolute;top:24px;left:27px;right:27px;z-index:2;display:flex;justify-content:space-between;align-items:center;color:#fff}.stage-logo{font-size:13px;letter-spacing:.22em;font-weight:700}.stage-logo small{font-weight:400;font-size:9px;margin-left:11px;letter-spacing:.2em;color:#fff9}.stage-pill{font-size:10px;background:#132333b9;border:1px solid #fff4;padding:10px 15px;border-radius:30px;backdrop-filter:blur(12px)}.demo-bottom{position:absolute;z-index:2;bottom:25px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#fff}.demo-caption strong{display:block;font-size:24px;letter-spacing:-.03em}.demo-caption small{display:block;color:#fffb;line-height:1.7;margin-top:6px}.control-box{display:flex;gap:7px;align-items:center}.control-box button{border:1px solid #ffffff74;background:#061727bb;color:#fff;padding:11px 15px;border-radius:3px;font-size:12px}.control-box button.active{background:#e2c48e;color:#13202e;border-color:#e2c48e}.demo-after{font-size:12px;color:#69747c;display:flex;justify-content:space-between;gap:20px;margin-top:15px}.note{font-size:11px;color:#a49a87}
+.results{background:#ecefeb}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}.result-card{background:white;border-radius:5px;overflow:hidden;min-height:430px}.result-visual{height:265px;position:relative;overflow:hidden;background:#1a2934}.result-visual img{width:100%;height:100%;object-fit:cover;transition:transform .55s}.result-card:hover img{transform:scale(1.05)}.result-visual .stamp{position:absolute;left:20px;top:20px;letter-spacing:.14em;text-transform:uppercase;padding:9px 10px;background:#102233bb;color:#fff;border:1px solid #ffffff38;font-size:9px}.result-body{padding:25px}.result-body h3{font-size:23px;font-weight:520;letter-spacing:-.03em;margin:0 0 9px}.result-body p{color:#6b7580;font-size:13px;line-height:1.7;margin:0}.media-scene{background-image:url('./assets/stage.jpg');background-size:cover;background-position:center}.video-visual:before{content:'▶';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;background:#172b3bbd;color:#fff;border:1px solid #ffffff9b;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:16px;padding-left:4px}
+.design{background:#0e2230;color:#fff}.design-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:70px;align-items:center}.design .kicker{color:var(--gold-light)}.design h2{margin-bottom:26px}.design p{color:#ffffffa8;line-height:1.85;font-size:16px}.design-visual{min-height:480px;overflow:hidden;position:relative}.design-visual img{height:480px;width:100%;object-fit:cover}.design-caption{position:absolute;bottom:20px;left:20px;padding:14px 18px;color:#fff;font-size:11px;background:#0b1c2acc;letter-spacing:.06em}.small-rule{height:1px;background:#ffffff30;margin:25px 0}.metric-row{display:flex;gap:30px}.metric-row strong{font-size:30px;color:#dec99d;font-weight:500;display:block}.metric-row span{font-size:11px;color:#ffffffad;display:block;margin-top:5px}
+.process{background:#f9f8f4}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:55px}.step{border-top:1px solid #b1b8b8;padding-top:21px}.step .num{color:#aa956b;font-size:13px;margin-bottom:30px}.step h3{font-size:23px;font-weight:550;letter-spacing:-.03em}.step p{font-size:14px;line-height:1.75;color:#66737b}
+.system{background:#e9edeb}.system-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:75px;align-items:center}.system h2{margin-bottom:24px}.system-benefits{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:35px}.system-benefits div{border-top:1px solid #b7c3c4;padding-top:12px;font-size:13px;font-weight:650}.system-benefits span{color:#b0935a;margin-right:10px}.system-preview{background:#102a40;min-height:395px;border-radius:7px;padding:28px;color:#fff;box-shadow:0 30px 60px #08203321}.sysbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#ffffffb8}.sysbar b{letter-spacing:.19em}.sys-screen{background:#f3f3ef;border-radius:4px;padding:23px;margin-top:30px;color:#1b2b35}.sys-screen h3{font-size:21px;margin:0 0 8px;letter-spacing:-.03em}.sys-screen p{font-size:12px;color:#79838a;margin-bottom:21px}.sys-range{height:7px;background:#d9dedb;border-radius:9px;overflow:hidden;margin-bottom:26px}.sys-range:before{content:"";display:block;height:100%;width:68%;background:#bcaa80}.sys-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sys-cards span{padding:15px 12px;border:1px solid #d4d7d4;background:#fff;border-radius:3px;font-size:12px}.sysfoot{color:#ffffffad;font-size:11px;margin-top:28px;line-height:1.7}
+.contact{background:#f7f6f1}.contact-wrap{display:grid;grid-template-columns:1fr .95fr;gap:90px;align-items:start}.contact h2{margin-bottom:20px}.contact p{line-height:1.8;color:#54718A;max-width:480px}.contact-list{margin-top:40px;line-height:2;font-size:14px}.contact-list b{display:block;color:#152733;font-size:14px}.contact-form{background:#fff;border:1px solid #e5e6e1;padding:34px 38px;box-shadow:0 20px 60px #172b3b0a}.contact-form h3{font-size:23px;font-weight:550;letter-spacing:-.03em;margin-bottom:8px}.contact-form p{font-size:12px;color:#758089;line-height:1.65;margin-bottom:27px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}.field label{font-size:11px;font-weight:700;letter-spacing:.02em}.field input,.field textarea{width:100%;border:1px solid #d7dddb;background:#fafbf9;padding:14px 13px;border-radius:2px;color:#1b2b32;outline:none;font-size:13px}.field input:focus,.field textarea:focus{border-color:#b8a06b}.field textarea{min-height:90px;resize:vertical}.form-submit{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.form-submit .btn{border:0}.form-submit small{color:#899397;font-size:10px;max-width:160px;line-height:1.5}.footer{background:#071622;color:#ffffffad;padding:50px 0}.footer-wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;font-size:11px}.footer .logo{color:#fff}.footer .claim{font-size:11px;letter-spacing:.04em;margin-top:12px}.footer-links{display:flex;gap:25px}.footer-links a:hover{color:white}
+.floating-hint{position:fixed;bottom:20px;right:20px;background:#122639e8;color:#fff;font-size:10px;padding:13px 15px;border:1px solid #d4bd86a0;z-index:30;border-radius:4px;box-shadow:0 5px 25px #0005}.floating-hint strong{color:#e4c78c}.floating-hint button{background:transparent;color:#fff;border:0;margin-left:12px;font-size:16px}
+@media (max-width:900px){.topbar{padding:0 24px}.navlinks a:not(.nav-cta){display:none}.brand-side{gap:12px}.mini-tag{display:none}.hero{min-height:720px}.hero-inner{padding:140px 26px 130px}.hero-overlay{background:linear-gradient(90deg,#061522e0,#06152277),linear-gradient(0deg,#061522b5,transparent 65%)}.result-grid,.steps{grid-template-columns:1fr}.result-card{min-height:unset}.result-visual{height:350px}.design-grid,.system-wrap,.contact-wrap{grid-template-columns:1fr;gap:36px}.design-visual,.design-visual img{height:420px;min-height:unset}.section{padding:75px 0}.section-intro{display:block}.section-intro .side{margin-top:22px}.demo-stage,.demo-stage img{min-height:440px;height:440px}.demo-bottom{display:block}.control-box{margin-top:16px}.contact-form{padding:23px}}
+@media(max-width:600px){.hero{height:760px;min-height:760px}.hero-inner{padding:155px 24px 128px}h1{font-size:46px}.hero-lede{font-size:15px}.hero-note{display:none}.section h2{font-size:38px}.result-visual{height:260px}.demo-stage,.demo-stage img{height:380px;min-height:380px}.demo-top{top:14px;left:14px;right:14px}.demo-caption strong{font-size:18px}.demo-bottom{bottom:15px;left:15px;right:15px}.control-box button{padding:9px 10px;font-size:11px}.demo-after{display:block;line-height:1.8}.form-grid{grid-template-columns:1fr;gap:0}.footer-wrap{display:block}.footer-links{margin-top:26px}.floating-hint{font-size:9px;right:8px;bottom:8px;max-width:255px}.system-benefits{grid-template-columns:1fr}.topbar{height:65px}.logo{font-size:18px}.nav-cta{padding:9px 12px!important;font-size:11px}.hero-scroll{bottom:26px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* CONIS Partner-inspired refresh — warm ivory, deep ink, muted bronze, spacious type */
+:root {--navy:#17222c;--navy2:#26313a;--gold:#ab8754;--gold-light:#e4c69a;--ink:#22252a;--muted:#666b70;--cream:#f7f5f0;--line:#dedbd4;--white:#fff}
+body{background:var(--cream);color:var(--ink)}
+.topbar{border-bottom-color:#ffffff30}
+.hero{align-items:flex-start;min-height:790px;height:min(890px,100vh);background:#22262a}
+.hero-media video{filter:saturate(.91) brightness(.88)}
+.hero-overlay{background:linear-gradient(90deg,rgba(14,18,23,.83) 0%,rgba(14,18,23,.52) 54%,rgba(14,18,23,.1) 100%),linear-gradient(180deg,rgba(11,14,17,.30),transparent 40%,rgba(11,14,17,.40))}
+.hero-inner{padding-top:clamp(115px,13.4vh,155px);padding-bottom:80px}
+.hero h1{font-size:clamp(42px,5.55vw,82px);max-width:1130px;margin:0 0 23px;font-weight:520;letter-spacing:-.055em;line-height:1.04}
+.hero h1 .line2{font-weight:470;margin-top:8px}
+.hero .eyebrow{margin-bottom:20px;letter-spacing:.18em;color:#e3cda9}
+.hero-lede{color:#f3f0e9ce;max-width:650px;font-size:clamp(16px,1.3vw,19px);margin-bottom:26px}
+.btn-gold{background:#c59f64;border-color:#c59f64;color:#151c23}
+.btn-gold:hover{background:#d8b67e;border-color:#d8b67e}
+.btn-outline{border-color:#f6f0e58c}
+.kicker{color:#9e7848}
+.demo{background:#fff}
+.results{background:#f3f0e9}
+.result-card{background:#fff;border:1px solid #e8e4dc;border-radius:4px}
+.design{background:#252a2d}
+.design .kicker{color:#dbbd91}
+.design-caption{background:#24272bd9}
+.process{background:#fff}
+.system{background:#f0ede6}
+.system-preview{background:#242b31}
+.sys-screen{background:#f7f5f0}
+.sys-range:before{background:#b89561}
+.contact{background:#f7f5f0}
+.contact-form{border-color:#e4dfd6}
+.footer{background:#252a2d}
+.floating-hint{background:#252a2de8;border-color:#b89561}
+@media (max-width:900px){.hero{align-items:flex-start}.hero-inner{padding:125px 26px 70px}.hero-overlay{background:linear-gradient(90deg,#181c21e5,#181c2199),linear-gradient(180deg,#161a1e77,transparent 55%,#161a1e88)}}
+@media (max-width:600px){.hero{min-height:790px;height:auto}.hero-inner{padding:105px 24px 100px}.hero h1{font-size:clamp(35px,8.4vw,47px);line-height:1.08}.hero .eyebrow{font-size:9px;letter-spacing:.12em}.hero .line2{font-size:.72em}.hero-lede{font-size:15px;line-height:1.55}.hero-scroll{bottom:19px}}
+
+/* CONIS / PROHLÍDKA – v3: navy-only neutrals and corrected readable type */
+:root {
+ --navy:#0B243C;
+ --navy2:#123654;
+ --navy3:#1E4969;
+ --navy4:#4B6D87;
+ --navy5:#8DA5B8;
+ --gold:#C7A66F;
+ --gold-light:#E5CAA0;
+ --ink:#12324D;
+ --muted:#54718A;
+ --cream:#EDF4F8;
+ --line:#CADAE6;
+ --white:#FFFFFF;
+}
+html,body{background:#EDF4F8;color:var(--ink)}
+body{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;letter-spacing:normal;font-kerning:normal}
+.topbar{background:linear-gradient(180deg,rgba(8,30,51,.88),rgba(8,30,51,.30));border-bottom:1px solid rgba(203,225,240,.25)}
+.navlinks{color:#D8E6F1}.navlinks a:hover{color:#fff}.nav-cta{border-color:#B8CBD9!important}
+.hero{background:#0B243C;min-height:720px;height:min(890px,100vh);align-items:flex-start}
+.hero-media video{filter:saturate(.91) brightness(.80)}
+.hero-overlay{background:linear-gradient(90deg,rgba(8,29,51,.94) 0%,rgba(9,35,59,.82) 37%,rgba(13,42,66,.31) 75%,rgba(10,33,56,.15) 100%),linear-gradient(0deg,rgba(6,29,49,.55),transparent 40%)}
+.hero-inner{padding-top:clamp(170px,19vh,213px);padding-bottom:85px;}
+.hero-heading{font-size:clamp(43px,4.35vw,68px)!important;font-weight:600!important;line-height:1.13!important;letter-spacing:-.012em!important;word-spacing:.06em;max-width:1120px!important;margin:0 0 25px!important;text-wrap:pretty}
+.hero-heading .headline-main{display:block;color:#fff;font-size:1em;font-weight:600;margin:0;letter-spacing:inherit}
+.hero-heading .headline-sub{display:block;color:#F4F9FC;font-size:.62em;font-weight:450;line-height:1.29;letter-spacing:0;word-spacing:.07em;margin-top:8px}
+.hero-heading .headline-sub.headline-gold{color:var(--gold-light);margin-top:5px}
+.hero .eyebrow{letter-spacing:.16em;margin-top:16px;margin-bottom:20px;color:#E5CAA0}
+.hero-lede{color:#C5D8E6;line-height:1.7;max-width:655px}
+.btn-gold{background:#D8B77E;border-color:#D8B77E;color:#102C45}
+.btn-outline{background:#12365465;border:1px solid #B6CBD9;color:#fff}
+.eyebrow:before{background:#C7A66F}
+.section h2{color:#12324D;letter-spacing:-.018em;font-weight:600;line-height:1.16}
+.section .kicker{color:#A17B45;letter-spacing:.16em}
+.section .sub,.section-intro .side{color:#54718A}
+.demo{background:#EAF3F8}.demo-stage{background:#102F4A;box-shadow:0 18px 65px #14375320}.demo-stage:after{background:linear-gradient(0deg,#0B243CEB,transparent 35%,#0E324E66)}
+.stage-pill{background:#123A59C9}.control-box button{background:#102F4ADD}.control-box button.active{background:#D8B77E;color:#102B43;border-color:#D8B77E}.demo-after,.note{color:#5C7890}
+.results{background:#DDEBF4}.result-card{background:#F8FBFD;border:1px solid #D0DFE9}.result-visual{background:#153953}.result-visual .stamp{background:#123654CC}.result-body h3{letter-spacing:-.015em;color:#173952}.result-body p{color:#55748A}
+.design{background:#0E2E49;color:#fff}.design h2{color:#fff}.design p{color:#BED2E1}.design-caption{background:#123654DB}.design .metric-row span{color:#BACBD9}
+.process{background:#EAF2F8}.step{border-top-color:#AFC7D9}.step p{color:#54718A}.step h3{letter-spacing:-.015em;color:#14334E}
+.system{background:#D9E8F2}.system-benefits div{border-top-color:#A7C2D3;color:#173951}.system-preview{background:#123654;box-shadow:0 30px 60px #12365428}.sys-screen{background:#EAF3F8;color:#173953}.sys-screen h3{letter-spacing:-.012em}.sys-screen p{color:#57768D}.sys-range{background:#BED2E1}.sys-cards span{background:#F8FCFF;color:#23455F;border-color:#C5D8E6}
+.contact{background:#EAF3F8}.contact p{color:#54718A}.contact-list b{color:#153854}.contact-form{background:#F9FCFE;border-color:#C6DAE7;box-shadow:0 20px 60px #12365414}.contact-form h3{letter-spacing:-.015em}.contact-form p{color:#54718A}.field input,.field textarea{background:#F0F6FA;border-color:#BBD0DE;color:#153853}.form-submit small{color:#597890}
+.footer{background:#0B243C;color:#CBDCE8}
+.floating-hint{background:#123654F0;box-shadow:0 5px 25px #0B243C48}
+@media(max-width:900px){.hero-inner{padding-top:170px}.hero-heading{font-size:clamp(38px,5.6vw,58px)!important}.hero-overlay{background:linear-gradient(90deg,#0A2947F0,#103956B5),linear-gradient(0deg,#08253FD0,transparent 65%)}}
+@media(max-width:600px){.hero{min-height:740px;height:auto}.hero-inner{padding:138px 24px 126px}.hero-heading{font-size:clamp(31px,8.2vw,45px)!important;line-height:1.19!important;letter-spacing:-.008em!important;word-spacing:0}.hero-heading .headline-sub{font-size:.67em;margin-top:11px;line-height:1.32}.hero-lede{font-size:15px}.hero .eyebrow{font-size:9px;letter-spacing:.1em}}
+
+/* CONIS / PROHLÍDKA – v4: Partner warm sections + navy/gold button system */
+:root{
+  --navy:#0B243C;
+  --navy2:#123654;
+  --navy3:#1E4969;
+  --gold:#C7A66F;
+  --gold-light:#E5CAA0;
+  --cream:#F7F4ED;
+  --white:#FFFFFF;
+  --ink:#12324D;
+  --muted:#54718A;
+  --line:#E4DDD2;
+}
+html,body{background:var(--white);color:var(--ink)}
+/* Alternating WHITE / CREAM like CONIS Partner; NAVY only for deliberate dark panels */
+.section.demo{background:#FFFFFF}
+.section.results{background:var(--cream)}
+.section.design{background:var(--navy)}
+.section.process{background:#FFFFFF}
+.section.system{background:var(--cream)}
+.section.contact{background:#FFFFFF}
+.result-card{background:#FFFFFF;border-color:#E7E0D5}
+.contact-form{background:#FDFBF7;border-color:#E7E0D5}
+.field input,.field textarea{background:#FFFFFF;border-color:#D7D1C8}
+.sys-screen{background:#FFFFFF}
+.sys-cards span{background:#F9F6F0;border-color:#E7E0D5}
+.system-benefits div,.step{border-top-color:#D6D0C5}
+.demo-stage{background:var(--navy)}
+.design-caption,.stage-pill{background:rgba(11,36,60,.75)}
+.design p{color:#D2DFE8}
+.topbar{background:linear-gradient(180deg,rgba(11,36,60,.84),rgba(11,36,60,.08));border-bottom-color:rgba(229,202,160,.24)}
+.hero{background:var(--navy)}
+.hero-overlay{background:linear-gradient(90deg,rgba(11,36,60,.91) 0%,rgba(11,36,60,.76) 38%,rgba(11,36,60,.24) 77%,rgba(11,36,60,.08) 100%),linear-gradient(0deg,rgba(11,36,60,.46),transparent 40%)}
+/* Controls on NAVY: GOLD at rest, WHITE on hover */
+.hero .btn-gold{background:#D8B77E;border:1px solid #D8B77E;color:var(--navy)}
+.hero .btn-gold:hover,.hero .btn-gold:focus-visible{background:#FFFFFF;border-color:#FFFFFF;color:var(--navy)}
+.hero .btn-outline{background:rgba(11,36,60,.32);border:1px solid var(--gold-light);color:var(--gold-light)}
+.hero .btn-outline:hover,.hero .btn-outline:focus-visible{background:rgba(255,255,255,.09);border-color:#FFFFFF;color:#FFFFFF}
+.navlinks .nav-cta{border:1px solid var(--gold-light)!important;color:var(--gold-light)!important;background:rgba(11,36,60,.24)}
+.navlinks .nav-cta:hover{border-color:#FFFFFF!important;color:#FFFFFF!important;background:rgba(255,255,255,.08)}
+.control-box button{background:rgba(11,36,60,.60);border-color:var(--gold-light);color:var(--gold-light)}
+.control-box button:hover{border-color:#FFFFFF;color:#FFFFFF;background:rgba(255,255,255,.12)}
+.control-box button.active{background:#D8B77E;border-color:#D8B77E;color:var(--navy)}
+.control-box button.active:hover{background:#FFFFFF;border-color:#FFFFFF;color:var(--navy)}
+/* Controls on WHITE/CREAM: NAVY at rest, GOLD on hover */
+.section:not(.design) .btn,.contact-form .btn{
+  background:var(--navy);border:1px solid var(--navy);color:#FFFFFF;
+}
+.section:not(.design) .btn:hover,.contact-form .btn:hover{
+  background:#C7A66F;border-color:#C7A66F;color:var(--navy);
+}
+/* Keep video/3D demo controls treated as on dark scene */
+.demo-stage .control-box button{background:rgba(11,36,60,.64);border-color:var(--gold-light);color:var(--gold-light)}
+.demo-stage .control-box button:hover{background:rgba(255,255,255,.12);border-color:#FFFFFF;color:#FFFFFF}
+.demo-stage .control-box button.active{background:#D8B77E;border-color:#D8B77E;color:var(--navy)}
+.demo-stage .control-box button.active:hover{background:#FFFFFF;border-color:#FFFFFF;color:var(--navy)}
+@media (max-width:900px){
+ .hero-overlay{background:linear-gradient(90deg,rgba(11,36,60,.94),rgba(11,36,60,.61)),linear-gradient(0deg,rgba(11,36,60,.48),transparent 60%)}
+}
+
+/* v5: readable white copy over navy video HERO */
+.hero .hero-lede,
+.hero .hero-note,
+.hero .hero-scroll,
+.hero .mini-tag { color: #FFFFFF !important; }
+.hero .hero-lede { opacity: 1; }
+</style><link rel="canonical" href="https://conis.cz/prohlidka/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="CONIS Prohlídka – 3D prezentace typových domů">
+<meta property="og:description" content="Interaktivní 3D prohlídka, profesionální vizualizace a prezentační video pro váš typový dům.">
+<meta property="og:url" content="https://conis.cz/prohlidka/">
+<meta property="og:image" content="https://conis.cz/prohlidka/assets/hero.webp">
+<link rel="stylesheet" href="./page.css">
+</head>
+<body>
+<header class="topbar"><div class="brand-side"><a class="logo" href="#uvod">CON<em>I</em>S</a><span class="mini-tag">3D EXPERIENCE</span></div><nav class="navlinks"><a href="#ukazka">Ukázka</a><a href="#vystupy">Co získáte</a><a href="#postup">Jak to funguje</a><a href="#kontakt" class="nav-cta">Probrat můj dům ↗</a></nav></header>
+<section class="hero" id="uvod"><div class="hero-media" aria-hidden="true"></div><button hidden class="hero-motion btn btn-outline" type="button">Pozastavit video na pozadí</button><div class="hero-overlay"></div><div class="hero-inner"><h1 class="hero-heading"><span class="headline-main">Z vašeho typového domu</span><span class="headline-main">vytvoříme zážitek,</span><span class="headline-sub">který zákazníka vtáhne dovnitř.</span><span class="headline-sub headline-gold">A přesvědčí, že jej bude chtít.</span></h1><div class="eyebrow">CONIS PROHLÍDKA / NOVÝ ZPŮSOB PREZENTACE DOMŮ</div><p class="hero-lede">Interaktivní 3D prohlídka, profesionální vizualizace a prezentační video. Jeden propracovaný model. Kompletní prodejní zážitek.</p><div class="actions"><a class="btn btn-gold" href="#ukazka">Prohlédnout ukázku <span class="arr">↗</span></a><a class="btn btn-outline" href="#kontakt">Chci prohlídku svého domu <span class="arr">→</span></a></div></div><div class="hero-scroll">SCROLL <span>↓</span></div><div class="hero-note">CONIS · ARCHITECTURE × INTERACTION</div></section>
+<section class="section demo" id="ukazka"><div class="wrap"><div class="section-intro"><div><div class="kicker">01 / ZAŽIJTE TO</div><h2>Nedívejte se na dům.<br>Vstupte do něj.</h2></div><p class="side">Místo pouhého katalogu skutečný prostor. Světlo, materiály, proporce a atmosféra, kterou lze prožít ještě před první návštěvou.</p></div><button type="button" class="demo-stage" id="stage" data-popup="tour" aria-haspopup="dialog" aria-label="Spustit 3D prohlídku"><img src="./assets/stage.jpg" loading="lazy" decoding="async" id="stageImg" alt="Ukázka renderu interaktivního prostředí CONIS 3D Experience"><span class="demo-top"><span class="stage-logo">CONIS <small>3D EXPERIENCE</small></span><span class="stage-pill">● VIZUÁLNÍ UKÁZKA PROSTŘEDÍ</span></span><span class="demo-bottom"><span class="demo-caption"><strong id="stageTitle">Obývací pokoj / detail</strong><small id="stageText">Materiály a světlo, které dávají domu skutečný charakter.</small></span><span class="control-box"><span class="demo-launch">Spustit 3D prohlídku ↗</span></span></span></button><div class="demo-after"><span>V plné verzi se návštěvník pohybuje po domě, vybírá místnosti a může se nechat provést průvodcem.</span><span class="note">Obrázek je náhled. Kliknutím na ukázku spustíte živou 3D prohlídku.</span></div></div></section>
+<section class="section results" id="vystupy"><div class="wrap"><div class="kicker">02 / JEDEN DŮM. TŘI VÝSTUPY.</div><div class="section-intro" style="margin-bottom:20px"><h2>Všechno, co potřebujete,<br>aby váš dům zaujal.</h2><p class="side">Jednou zpracovaný model se promění v kompletní sadu materiálů pro web, reklamu i osobní obchodní jednání.</p></div><div class="result-grid"><article class="result-card"><a class="result-visual" data-tour-link href="https://lone-gba-reasonable-permanent.trycloudflare.com/" target="_blank" rel="noopener noreferrer" aria-label="Otevřít 3D prohlídku v novém okně"><img src="./assets/tour.jpg" loading="lazy" decoding="async" alt="3D prostředí obytné místnosti"><span class="stamp">01 · INTERAKCE</span></a><div class="result-body"><h3>3D prohlídka</h3><p>Zákazník se volně rozhlédne, projde domem nebo si vybere komentovanou trasu. Přímo v prohlížeči.</p></div></article><article class="result-card"><button type="button" class="result-visual" data-popup="gallery" aria-haspopup="dialog" aria-label="Otevřít galerii vizualizací"><img src="./assets/gallery.jpg" loading="lazy" decoding="async" alt="Referenční vizualizace bungalovu DSE"><span class="stamp">02 · OBRAZ</span></button><div class="result-body"><h3>Fotorealistické vizualizace</h3><p>Profesionální záběry exteriéru a interiéru pro web, katalog, inzerci i sociální sítě.</p></div></article><article class="result-card"><button type="button" class="result-visual video-visual" data-popup="video" aria-haspopup="dialog" aria-label="Přehrát prezentační video"><img src="./assets/video.jpg" loading="lazy" decoding="async" alt="Referenční vizuální výstup ze zdrojového videa CONIS"><span class="stamp">03 · POHYB</span></button><div class="result-body"><h3>Prezentační video</h3><p>Krátká vizuální cesta domem, která v několika okamžicích představí jeho charakter a přednosti.</p></div></article></div></div></section>
+<section class="section design"><div class="wrap design-grid"><div><div class="kicker">03 / NA DETAILU ZÁLEŽÍ</div><h2>Nejen zobrazíme.<br>Dům také vyladíme.</h2><p>Dobrá prezentace začíná kvalitním produktem. Proto věnujeme pozornost také architektuře, materiálům, interiéru a detailům, které rozhodují o celkovém dojmu.</p><p>Výsledkem není jen přesnější model. Je to dům, který působí promyšleně, uvěřitelně a žádoucím způsobem.</p><div class="small-rule"></div><div class="metric-row"><div><strong>01</strong><span>Dům a jeho charakter</span></div><div><strong>03</strong><span>Vzájemně propojené výstupy</span></div></div></div><div class="design-visual"><img src="./assets/design.jpg" loading="lazy" decoding="async" alt="Detail povrchů a mobiliáře v prostředí CONIS"><span class="design-caption">SVĚTLO · MATERIÁLY · ATMOSFÉRA</span></div></div></section>
+<section class="section process" id="postup"><div class="wrap"><div class="kicker">04 / JEDNODUCHÝ POSTUP</div><h2>Začněme jedním domem.</h2><div class="steps"><div class="step"><div class="num">01 / PODKLADY</div><h3>Ukážete nám svůj dům.</h3><p>Vybereme konkrétní typový dům. Posoudíme dostupné 3D modely, výkresy, vizualizace a požadovanou podobu výstupů.</p></div><div class="step"><div class="num">02 / ZPRACOVÁNÍ</div><h3>Vytvoříme celý zážitek.</h3><p>Dům vizuálně doladíme, připravíme interaktivní prostředí a navazující obrazové a video výstupy.</p></div><div class="step"><div class="num">03 / NASAZENÍ</div><h3>Váš dům začíná pracovat.</h3><p>Prezentaci vložíte na web a využijete v kampaních. Volitelně aktivujete i obchodní funkce systému CONIS.</p></div></div></div></section>
+<section class="section system"><div class="wrap system-wrap"><div><div class="kicker">05 / JEŠTĚ O ÚROVEŇ DÁL</div><h2>Prohlídka přitahuje.<br>CONIS pomáhá rozhodnout.</h2><p class="sub">Až bude chtít zákazník vědět víc než jen to, jak dům vypadá, může navázat přímo v CONIS. Systém mu pomůže porozumět dispozici, technologiím i vlastním prioritám – a vám lépe poznat jeho skutečný zájem.</p><div class="system-benefits"><div><span>01</span> Priority zákazníka</div><div><span>02</span> Odpovědi v kontextu domu</div><div><span>03</span> Kvalifikovaná poptávka</div><div><span>04</span> Obchodní návaznost</div></div><p style="font-size:12px;color:#54718A;margin-top:28px">CONIS je v nabídce prohlídky k dispozici. Jeho využití není povinné.</p></div><div class="system-preview"><div class="sysbar"><b>CONIS</b><span>CLIENT STUDIO — KONCEPČNÍ NÁHLED</span></div><div class="sys-screen"><h3>Co je pro vás při výběru domu důležité?</h3><p>Vyberte své priority. Prezentace se jim dokáže přizpůsobit.</p><div class="sys-range"></div><div class="sys-cards"><span>✓ Světlo a prostor</span><span>Energetická úspornost</span><span>Vybavení a materiály</span><span>Život na zahradě</span></div></div><div class="sysfoot">Jeden dům. Jedno prostředí. Lepší porozumění tomu, proč si ho zákazník vybere.</div></div></div></section>
+<section class="section contact" id="kontakt"><div class="wrap contact-wrap"><div><div class="kicker">06 / DALŠÍ KROK</div><h2>Který z vašich domů<br>bychom mohli představit takto?</h2><p>Pošlete nám odkaz na vybraný dům. Krátce probereme vaše podklady, cíle a možnosti realizace. Bez zbytečně složitého zadání předem.</p><div class="contact-list"><b>Radim Věntus · reality & technologie</b><a href="tel:+420725020757">+420 725 020 757</a><br><a href="mailto:kontakt@conis.cz">kontakt@conis.cz</a></div></div><form class="contact-form" id="leadForm" method="post"><h3>Proberme váš dům.</h3><p>Pošlete nám krátkou poptávku. Ozveme se vám k možnostem zpracování vašeho domu.</p><div class="form-grid"><div class="field"><label for="firm">Firma *</label><input id="firm" name="firm" autocomplete="organization" maxlength="160" placeholder="Název společnosti" required></div><div class="field"><label for="person">Jméno *</label><input id="person" name="person" autocomplete="name" maxlength="120" placeholder="Vaše jméno" required></div></div><div class="form-grid"><div class="field"><label for="mail">E-mail *</label><input id="mail" name="mail" type="email" autocomplete="email" maxlength="200" placeholder="vas@email.cz" required></div><div class="field"><label for="phone">Telefon (volitelné)</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+420 …"></div></div><div class="field"><label for="house">Odkaz na dům / poznámka</label><textarea id="house" name="house" maxlength="1500" placeholder="Odkaz na váš typový dům nebo stručný popis…"></textarea></div><div class="trap" aria-hidden="true"><label>Fax <input name="fax" tabindex="-1" autocomplete="off"></label></div><p>Údaje použijeme k vyřízení vaší poptávky. Dotazy ke zpracování údajů můžete poslat na <a href="mailto:kontakt@conis.cz">kontakt@conis.cz</a>.</p><div class="form-submit"><button type="submit" class="btn btn-gold">Chci prohlídku svého domu <span class="arr">↗</span></button><small>Prohlídku nejprve společně probereme.</small></div><p id="status" role="status" tabindex="-1"></p></form></div></section>
+<footer class="footer"><div class="wrap footer-wrap"><div><div class="logo">CON<em>I</em>S</div><div class="claim">Atraktivnější. Efektivnější. Úspěšnější.</div></div><div class="footer-links"><a href="https://conis.cz" target="_blank" rel="noopener">CONIS System</a><a href="https://conis.cz/partner/" target="_blank" rel="noopener">CONIS Partner</a><a href="mailto:kontakt@conis.cz">Kontakt</a></div><div>© CONIS</div></div></footer>
+<dialog class="media-dialog" aria-labelledby="dialog-title"><div class="dialog-bar"><h2 id="dialog-title">Ukázka</h2><div class="dialog-controls"><a class="tour-fallback" target="_blank" rel="noopener noreferrer" hidden>Otevřít samostatně ↗</a><form method="dialog"><button class="image-close" autofocus aria-label="Zavřít">×</button></form></div></div><div class="dialog-content"></div></dialog>
+<script type="module" src="./page.js"></script>
+<script type="module" src="./form.js"></script>
+</body></html>

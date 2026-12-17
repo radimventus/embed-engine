@@ -1,0 +1,116 @@
+const tourUrl = 'https://lone-gba-reasonable-permanent.trycloudflare.com/';
+const mediaId = 'j2beugjxhk';
+const gallery = ['01', '02', '03', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22'];
+const dialog = document.querySelector('.media-dialog');
+const dialogTitle = dialog.querySelector('h2');
+const dialogBody = dialog.querySelector('.dialog-content');
+const tourFallback = dialog.querySelector('.tour-fallback');
+const motion = document.querySelector('.hero-motion');
+const hero = document.querySelector('.hero-media');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let video;
+let resumeHero = false;
+
+function syncHero() {
+  if (reducedMotion.matches) {
+    video?.remove();
+    video = undefined;
+    motion.hidden = true;
+    return;
+  }
+  if (video) return;
+  video = document.createElement('video');
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.src = './assets/hero.mp4';
+  video.addEventListener('play', () => { motion.textContent = 'Pozastavit video na pozadí'; });
+  video.addEventListener('pause', () => { motion.textContent = 'Přehrát video na pozadí'; });
+  video.addEventListener('error', () => { motion.hidden = true; });
+  hero.append(video);
+  motion.hidden = false;
+  video.play().catch(() => { motion.textContent = 'Přehrát video na pozadí'; });
+}
+
+syncHero();
+reducedMotion.addEventListener('change', syncHero);
+motion.addEventListener('click', () => {
+  if (video?.paused) video.play().catch(() => {});
+  else video?.pause();
+});
+
+function makeFrame(src, title, className) {
+  const frame = document.createElement('iframe');
+  frame.title = title;
+  frame.className = 'media-frame ' + className;
+  frame.allow = 'autoplay; fullscreen; picture-in-picture';
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.src = src;
+  return frame;
+}
+
+function makeGallery() {
+  const root = document.createElement('div');
+  const photo = document.createElement('img');
+  const nav = document.createElement('div');
+  const count = document.createElement('span');
+  let index = 0;
+  photo.className = 'gallery-photo';
+  nav.className = 'gallery-nav';
+  count.setAttribute('aria-live', 'polite');
+  function show() {
+    photo.src = '../reference-house/assets/media/gallery/' + gallery[index] + '.webp';
+    photo.alt = 'Vizualizace Bungalovu 4KK, snímek ' + (index + 1);
+    count.textContent = (index + 1) + ' / ' + gallery.length;
+  }
+  function step(direction) {
+    index = (index + direction + gallery.length) % gallery.length;
+    show();
+  }
+  for (const [label, direction] of [['Předchozí', -1], ['Další', 1]]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.addEventListener('click', () => step(direction));
+    nav.append(button);
+    if (direction === -1) nav.append(count);
+  }
+  function handleKey(event) {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      step(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  }
+  dialog.addEventListener('keydown', handleKey);
+  dialog.addEventListener('close', () => dialog.removeEventListener('keydown', handleKey), { once: true });
+  root.append(photo, nav);
+  show();
+  return root;
+}
+
+document.querySelector('[data-tour-link]').href = tourUrl;
+tourFallback.href = tourUrl;
+for (const trigger of document.querySelectorAll('[data-popup]')) {
+  trigger.addEventListener('click', () => {
+    const kind = trigger.dataset.popup;
+    tourFallback.hidden = kind !== 'tour';
+    if (kind === 'tour') {
+      dialogTitle.textContent = '3D prohlídka – Bungalov 4KK';
+      dialogBody.replaceChildren(makeFrame(tourUrl, dialogTitle.textContent, 'tour-frame'));
+    } else if (kind === 'gallery') {
+      dialogTitle.textContent = 'Galerie – Bungalov 4KK';
+      dialogBody.replaceChildren(makeGallery());
+    } else {
+      dialogTitle.textContent = 'Prezentační video CONIS';
+      dialogBody.replaceChildren(makeFrame('https://fast.wistia.net/embed/iframe/' + mediaId + '?autoPlay=true', dialogTitle.textContent, 'video-frame'));
+    }
+    resumeHero = Boolean(video && !video.paused);
+    video?.pause();
+    dialog.showModal();
+  });
+}
+dialog.addEventListener('close', () => {
+  dialogBody.replaceChildren();
+  if (resumeHero) video?.play().catch(() => {});
+});

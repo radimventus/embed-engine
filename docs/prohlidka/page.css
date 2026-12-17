@@ -1,0 +1,89 @@
+.hero-media { background: #16222b url("./assets/hero.webp") center / cover no-repeat; }
+.hero-media video { display: block; height: 100%; width: 100%; object-fit: cover; }
+.hero-motion { position: absolute; z-index: 3; right: 24px; bottom: 55px; }
+.hero-motion[hidden] { display: none; }
+.result-visual:is(a, button) { display: block; width: 100%; padding: 0; border: 0; cursor: pointer; text-align: left; }
+.result-visual .stamp { pointer-events: none; }
+.result-visual:focus-visible { outline-offset: -4px; }
+.demo-stage {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  min-height: 649.6px;
+}
+.demo-stage img { display: block; height: 649.6px; min-height: 0; }
+.demo-stage:focus-visible { outline: 3px solid #c3a04c; outline-offset: 4px; }
+.demo-launch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 13.2px 18px;
+  border: 1px solid #d8b77e;
+  border-radius: 3px;
+  background: #d8b77e;
+  color: #001930;
+  font-size: 14.4px;
+  font-weight: 600;
+}
+.demo-stage:is(:hover, :focus-visible) .demo-launch { background: white; border-color: white; }
+.demo-caption small, .demo-after, .contact-form p, .form-submit small { font-size: 16px; }
+@font-face { font-family: Inter; src: url("../partner/assets/Inter-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Inter; src: url("../partner/assets/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+body { font: 20px/1.65 Inter, sans-serif; }
+.hero-lede { font-size: 24px; }
+.section h2 { font-size: clamp(36px, 4.2vw, 62px); }
+.section-intro .side, .result-body p, .step p, .design p, .system .sub, .contact-wrap > div > p { font-size: inherit; }
+.result-body h3, .step h3, .contact-form h3 { font-size: clamp(25px, 2.2vw, 34px); }
+.system-benefits div, .contact-list, .contact-list b, .navlinks, .field label { font-size: 16px; }
+.field input, .field textarea { font: 18px/1.4 Inter, sans-serif; }
+.kicker, .step .num { font-size: 13px; }
+.preview-notice { margin: 0 0 1rem; font-size: .9rem; }
+.trap { position: absolute; left: -10000px; }
+.contact-form #status { min-height: 1.5rem; }
+.media-dialog { box-sizing: border-box; width: 95vw; max-width: none; max-height: 95dvh; padding: 0; border: 1px solid #ffffff30; border-radius: 8px; background: #0b243c; color: white; }
+.media-dialog::backdrop { background: #061423da; }
+.dialog-bar { position: relative; min-height: 56px; padding: .35rem 66px .35rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: .45rem; }
+.dialog-bar h2 { font-size: 1.1rem; margin: 0; }
+.dialog-bar a, .dialog-bar button, .gallery-nav button { color: white; background: transparent; border: 1px solid currentColor; padding: .5rem .75rem; border-radius: 4px; cursor: pointer; }
+.dialog-bar .image-close {
+  position: absolute;
+  right: 10px;
+  top: 7px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 40%);
+  color: white;
+  font-size: 32px;
+  line-height: 1;
+}
+.image-close:hover { background: rgb(0 0 0 / 70%); }
+.image-close:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+.dialog-controls { display: flex; align-items: center; gap: .6rem; }
+.media-frame { display: block; width: 100%; border: 0; }
+.media-dialog[open]:has(.tour-frame) { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 98dvh; max-height: 98dvh; }
+.tour-frame { height: 100%; background: #081827; }
+.video-frame { height: min(78dvh, 53.4vw); }
+.gallery-photo { display: block; width: 100%; height: min(72dvh, 64vw); object-fit: contain; }
+.gallery-nav { display: flex; justify-content: center; align-items: center; padding: .5rem; gap: 1rem; }
+body:has(.media-dialog[open]) { overflow: hidden; }
+@media (max-width: 900px) {
+  body { font-size: 18px; }
+  .hero-lede { font-size: 20px; }
+  .section h2 { font-size: clamp(33px, 7.8vw, 46px); }
+  .demo-stage, .demo-stage img { height: 492.8px; min-height: 492.8px; }
+}
+@media (max-width: 600px) {
+  .hero-motion { right: 12px; bottom: 15px; }
+  .dialog-bar { flex-wrap: wrap; }
+  .demo-stage, .demo-stage img { height: 425.6px; min-height: 425.6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
