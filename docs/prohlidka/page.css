@@ -43,8 +43,14 @@
 .navlinks { font-size: 20px; }
 .navlinks .nav-cta { font-size: 19.2px !important; }
 .result-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.design-visual img { object-position: 70% center; }
+.image-preview { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.image-preview:focus-visible { outline: 3px solid #d8b77e; outline-offset: 4px; }
+.design-visual img { display: block; object-position: 70% center; }
 .system-preview .system-capture { display: block; width: 100%; height: auto; border-radius: 4px; }
+@media (min-width: 901px) {
+  .design-grid { grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); gap: clamp(36px, 4vw, 60px); }
+  .design-heading-line { white-space: nowrap; }
+}
 @font-face { font-family: Inter; src: url("../partner/assets/Inter-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Inter; src: url("../partner/assets/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
 body { font: 20px/1.65 Inter, sans-serif; }
@@ -85,6 +91,7 @@ body { font: 20px/1.65 Inter, sans-serif; }
 .tour-frame { height: 100%; background: #081827; }
 .video-frame { height: min(78dvh, 53.4vw); }
 .gallery-photo { display: block; width: 100%; height: min(72dvh, 64vw); object-fit: contain; }
+.dialog-photo { display: block; width: 100%; height: auto; max-height: 80dvh; object-fit: contain; }
 .gallery-nav { display: flex; justify-content: center; align-items: center; padding: .5rem; gap: 1rem; }
 body:has(.media-dialog[open]) { overflow: hidden; }
 @media (max-width: 900px) {

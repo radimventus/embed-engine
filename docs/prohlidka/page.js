@@ -100,6 +100,14 @@ for (const trigger of document.querySelectorAll('[data-popup]')) {
     } else if (kind === 'gallery') {
       dialogTitle.textContent = 'Galerie – Bungalov 4KK';
       dialogBody.replaceChildren(makeGallery());
+    } else if (kind === 'image') {
+      const preview = trigger.querySelector('img');
+      const photo = document.createElement('img');
+      photo.className = 'dialog-photo';
+      photo.src = preview.currentSrc || preview.src;
+      photo.alt = preview.alt;
+      dialogTitle.textContent = trigger.dataset.title;
+      dialogBody.replaceChildren(photo);
     } else {
       dialogTitle.textContent = 'Prezentační video CONIS';
       dialogBody.replaceChildren(makeFrame('https://fast.wistia.net/embed/iframe/' + mediaId + '?autoPlay=true', dialogTitle.textContent, 'video-frame'));
