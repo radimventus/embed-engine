@@ -28,8 +28,15 @@
   font-size: 14.4px;
   font-weight: 600;
 }
-.demo-stage:is(:hover, :focus-visible) .demo-launch { background: white; border-color: white; }
-.demo-caption small, .demo-after, .contact-form p, .form-submit small { font-size: 16px; }
+.demo-launch:hover, .demo-stage:focus-visible .demo-launch { background: white; border-color: white; }
+.demo-caption small, .demo-after, .contact-form p, .form-submit small { font-size: 20px; }
+.hero .eyebrow, .hero-scroll, .hero-note, .mini-tag { font-size: 14px; }
+.stage-pill, .stage-logo small, .result-visual .stamp { font-size: 13px; }
+.stage-logo, .design-caption, .metric-row span, .note, .sysfoot, .claim, .footer-links { font-size: 16px; }
+.navlinks { font-size: 20px; }
+.navlinks .nav-cta { font-size: 16px !important; }
+.result-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.system-preview .system-capture { display: block; width: 100%; height: auto; border-radius: 4px; }
 @font-face { font-family: Inter; src: url("../partner/assets/Inter-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Inter; src: url("../partner/assets/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
 body { font: 20px/1.65 Inter, sans-serif; }
@@ -37,9 +44,9 @@ body { font: 20px/1.65 Inter, sans-serif; }
 .section h2 { font-size: clamp(36px, 4.2vw, 62px); }
 .section-intro .side, .result-body p, .step p, .design p, .system .sub, .contact-wrap > div > p { font-size: inherit; }
 .result-body h3, .step h3, .contact-form h3 { font-size: clamp(25px, 2.2vw, 34px); }
-.system-benefits div, .contact-list, .contact-list b, .navlinks, .field label { font-size: 16px; }
+.system-benefits div, .contact-list, .contact-list b, .field label { font-size: 20px; }
 .field input, .field textarea { font: 18px/1.4 Inter, sans-serif; }
-.kicker, .step .num { font-size: 13px; }
+.kicker, .step .num { font-size: 16px; }
 .preview-notice { margin: 0 0 1rem; font-size: .9rem; }
 .trap { position: absolute; left: -10000px; }
 .contact-form #status { min-height: 1.5rem; }
@@ -80,6 +87,9 @@ body:has(.media-dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 600px) {
   .hero-motion { right: 12px; bottom: 15px; }
+  .stage-logo small { display: none; }
+  .stage-pill { padding: 6px 9px; }
+  .demo-caption small, .demo-after, .contact-form p, .form-submit small { font-size: 19.2px; }
   .dialog-bar { flex-wrap: wrap; }
   .demo-stage, .demo-stage img { height: 425.6px; min-height: 425.6px; }
 }
