@@ -1,4 +1,4 @@
-const tourUrl = 'https://lone-gba-reasonable-permanent.trycloudflare.com/';
+const tourUrl = document.querySelector('[data-tour-link]').href;
 const mediaId = 'j2beugjxhk';
 const gallery = ['01', '02', '03', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22'];
 const dialog = document.querySelector('.media-dialog');
@@ -89,7 +89,6 @@ function makeGallery() {
   return root;
 }
 
-document.querySelector('[data-tour-link]').href = tourUrl;
 tourFallback.href = tourUrl;
 for (const trigger of document.querySelectorAll('[data-popup]')) {
   trigger.addEventListener('click', () => {
