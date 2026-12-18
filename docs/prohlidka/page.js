@@ -1,10 +1,8 @@
-const tourUrl = document.querySelector('[data-tour-link]').href;
 const mediaId = 'o94bvwytqs';
 const gallery = ['01', '02', '03', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22'];
 const dialog = document.querySelector('.media-dialog');
 const dialogTitle = dialog.querySelector('h2');
 const dialogBody = dialog.querySelector('.dialog-content');
-const tourFallback = dialog.querySelector('.tour-fallback');
 const motion = document.querySelector('.hero-motion');
 const hero = document.querySelector('.hero-media');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -92,15 +90,10 @@ function makeGallery() {
   return root;
 }
 
-tourFallback.href = tourUrl;
 for (const trigger of document.querySelectorAll('[data-popup]')) {
   trigger.addEventListener('click', () => {
     const kind = trigger.dataset.popup;
-    tourFallback.hidden = kind !== 'tour';
-    if (kind === 'tour') {
-      dialogTitle.textContent = '3D prohlídka – Bungalov 4KK';
-      dialogBody.replaceChildren(makeFrame(tourUrl, dialogTitle.textContent, 'tour-frame'));
-    } else if (kind === 'gallery') {
+    if (kind === 'gallery') {
       dialogTitle.textContent = 'Galerie – Bungalov 4KK';
       dialogBody.replaceChildren(makeGallery());
     } else if (kind === 'image') {
