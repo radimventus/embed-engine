@@ -23,7 +23,7 @@ function syncHero() {
   video.muted = true;
   video.loop = true;
   video.playsInline = true;
-  video.src = './assets/hero-ofevnbcoe7.mp4';
+  video.src = './assets/hero-ofevnbcoe7-full.mp4';
   video.addEventListener('play', () => { motion.textContent = 'Pozastavit video na pozadí'; });
   video.addEventListener('pause', () => { motion.textContent = 'Přehrát video na pozadí'; });
   video.addEventListener('error', () => { motion.hidden = true; });
