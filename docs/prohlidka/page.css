@@ -12,18 +12,33 @@
 .result-visual:is(a, button) { display: block; width: 100%; padding: 0; border: 0; cursor: pointer; text-align: left; }
 .result-visual .stamp { pointer-events: none; }
 .result-visual:focus-visible { outline-offset: -4px; }
-.inline-tour {
+.demo-stage {
   display: block;
   width: 100%;
-  height: clamp(520px, 75svh, 760px);
+  padding: 0;
   border: 0;
-  border-radius: 8px;
-  background: #081827;
-  box-shadow: 0 18px 65px #14375320;
+  text-align: left;
+  cursor: pointer;
+  min-height: 649.6px;
 }
-.inline-tour-actions { display: flex; justify-content: flex-end; }
-.contact-form p, .form-submit small { font-size: 20px; }
+.demo-stage img { display: block; height: 649.6px; min-height: 0; }
+.demo-stage:focus-visible { outline: 3px solid #c3a04c; outline-offset: 4px; }
+.demo-launch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 13.2px 18px;
+  border: 1px solid #d8b77e;
+  border-radius: 3px;
+  background: #d8b77e;
+  color: #001930;
+  font-size: 17.28px;
+  font-weight: 600;
+}
+.demo-stage:hover .demo-launch, .demo-stage:focus-visible .demo-launch { background: white; border-color: white; }
+.demo-caption small, .demo-after, .contact-form p, .form-submit small { font-size: 20px; }
 .hero .eyebrow, .hero-scroll, .hero-note, .mini-tag { font-size: 14px; }
+.stage-pill, .stage-logo small, .result-visual .stamp { font-size: 13px; }
 .stage-logo, .design-caption, .metric-row span, .note, .sysfoot, .claim, .footer-links { font-size: 16px; }
 .navlinks { font-size: 20px; }
 .navlinks .nav-cta { font-size: 19.2px !important; }
@@ -86,6 +101,8 @@ body { font: 20px/1.65 Inter, sans-serif; }
 .image-close:focus-visible { outline: 3px solid white; outline-offset: 2px; }
 .dialog-controls { display: flex; align-items: center; gap: .6rem; }
 .media-frame { display: block; width: 100%; border: 0; }
+.media-dialog[open]:has(.tour-frame) { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 95dvh; max-height: 95dvh; }
+.tour-frame { height: 100%; background: #081827; }
 .video-frame { height: min(78dvh, 53.4vw); }
 .gallery-photo { display: block; width: 100%; height: min(72dvh, 64vw); object-fit: contain; }
 .dialog-photo { display: block; width: 100%; height: auto; max-height: 80dvh; object-fit: contain; }
@@ -116,13 +133,15 @@ body:has(.media-dialog[open]) { overflow: hidden; }
   body { font-size: 18px; }
   .hero-lede { font-size: 20px; }
   .section h2 { font-size: clamp(33px, 7.8vw, 46px); }
+  .demo-stage, .demo-stage img { height: 492.8px; min-height: 492.8px; }
 }
 @media (max-width: 600px) {
   .hero-motion { right: 12px; bottom: 15px; }
+  .stage-logo small { display: none; }
   .stage-pill { padding: 6px 9px; }
-  .inline-tour { height: clamp(460px, 75svh, 640px); }
-  .contact-form p, .form-submit small { font-size: 19.2px; }
+  .demo-caption small, .demo-after, .contact-form p, .form-submit small { font-size: 19.2px; }
   .dialog-bar { flex-wrap: wrap; }
+  .demo-stage, .demo-stage img { height: 425.6px; min-height: 425.6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
