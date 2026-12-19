@@ -64,6 +64,10 @@
 @media (min-width: 901px) {
   .design-grid { grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); gap: clamp(36px, 4vw, 60px); }
   .design-heading-line { white-space: nowrap; }
+  .system-wrap, .contact-wrap {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: clamp(36px, 5.5vw, 75px);
+  }
 }
 @font-face { font-family: Inter; src: url("../partner/assets/Inter-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Inter; src: url("../partner/assets/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
@@ -78,7 +82,20 @@ body { font: 20px/1.65 Inter, sans-serif; }
 .preview-notice { margin: 0 0 1rem; font-size: .9rem; }
 .trap { position: absolute; left: -10000px; }
 .contact-form #status { min-height: 1.5rem; }
-.media-dialog { box-sizing: border-box; width: 95vw; max-width: none; max-height: 95dvh; padding: 0; border: 1px solid #ffffff30; border-radius: 8px; background: #0b243c; color: white; }
+.media-dialog {
+  box-sizing: border-box;
+  width: 97vw;
+  max-width: none;
+  max-height: 96dvh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+}
+.media-dialog:focus { outline: none; }
+.media-dialog:has(.video-frame) {
+  width: min(97vw, calc((96dvh - 56px) * 16 / 9));
+}
 .media-dialog::backdrop { background: #061423da; }
 .dialog-bar { position: relative; min-height: 56px; padding: .35rem 66px .35rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: .45rem; }
 .dialog-bar h2 { font-size: 1.1rem; margin: 0; }
@@ -101,11 +118,11 @@ body { font: 20px/1.65 Inter, sans-serif; }
 .image-close:focus-visible { outline: 3px solid white; outline-offset: 2px; }
 .dialog-controls { display: flex; align-items: center; gap: .6rem; }
 .media-frame { display: block; width: 100%; border: 0; }
-.media-dialog[open]:has(.tour-frame) { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 95dvh; max-height: 95dvh; }
-.tour-frame { height: 100%; background: #081827; }
-.video-frame { height: min(78dvh, 53.4vw); }
-.gallery-photo { display: block; width: 100%; height: min(72dvh, 64vw); object-fit: contain; }
-.dialog-photo { display: block; width: 100%; height: auto; max-height: 80dvh; object-fit: contain; }
+.media-dialog[open]:has(.tour-frame) { display: grid; grid-template-rows: auto minmax(0, 1fr); width: 95vw; height: 95dvh; max-height: 95dvh; }
+.tour-frame { height: 100%; }
+.video-frame { aspect-ratio: 16 / 9; }
+.gallery-photo { display: block; width: 100%; height: min(75dvh, 67vw); object-fit: contain; }
+.dialog-photo { display: block; width: 100%; height: auto; max-height: min(84dvh, calc(96dvh - 56px)); object-fit: contain; }
 .gallery-stage { position: relative; }
 .gallery-count { display: block; padding: .5rem; text-align: center; }
 .gallery-arrow {
@@ -128,6 +145,8 @@ body { font: 20px/1.65 Inter, sans-serif; }
 .gallery-arrow:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 .gallery-prev { left: clamp(6px, 2vw, 24px); }
 .gallery-next { right: clamp(6px, 2vw, 24px); }
+.hero { height: auto; min-height: max(720px, min(890px, 100svh)); }
+.hero-inner { padding-bottom: max(105px, 10vh); }
 body:has(.media-dialog[open]) { overflow: hidden; }
 @media (max-width: 900px) {
   body { font-size: 18px; }
@@ -137,10 +156,12 @@ body:has(.media-dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 600px) {
   .hero-motion { right: 12px; bottom: 15px; }
+  .hero-inner { padding-top: 138px; }
+  .hero-heading { overflow-wrap: anywhere; }
   .stage-logo small { display: none; }
   .stage-pill { padding: 6px 9px; }
   .demo-caption small, .demo-after, .contact-form p, .form-submit small { font-size: 19.2px; }
-  .dialog-bar { flex-wrap: wrap; }
+  .dialog-bar { flex-wrap: wrap; padding-left: 8px; }
   .demo-stage, .demo-stage img { height: 425.6px; min-height: 425.6px; }
 }
 @media (prefers-reduced-motion: reduce) {
