@@ -6,7 +6,9 @@ const dialogTitle = dialog.querySelector('h2');
 const dialogBody = dialog.querySelector('.dialog-content');
 const tourFallback = dialog.querySelector('.tour-fallback');
 const motion = document.querySelector('.hero-motion');
+const motionText = motion.querySelector('span');
 const hero = document.querySelector('.hero-media');
+const compactHero = window.matchMedia('(max-width: 600px)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let video;
 let resumeHero = false;
@@ -23,13 +25,21 @@ function syncHero() {
   video.muted = true;
   video.loop = true;
   video.playsInline = true;
-  video.src = './assets/hero-capcut-1218.mp4';
-  video.addEventListener('play', () => { motion.textContent = 'Pozastavit video na pozadí'; });
-  video.addEventListener('pause', () => { motion.textContent = 'Přehrát video na pozadí'; });
+  video.src = compactHero.matches ? './assets/hero-capcut-1218-mobile.mp4' : './assets/hero-capcut-1218.mp4';
+  function updateMotion(event) {
+    const paused = event?.currentTarget?.paused ?? video?.paused ?? true;
+    motion.dataset.paused = String(paused);
+    const label = paused ? 'Přehrát video na pozadí' : 'Pozastavit video na pozadí';
+    motion.setAttribute('aria-label', label);
+    motionText.textContent = label;
+  }
+  video.addEventListener('play', updateMotion);
+  video.addEventListener('pause', updateMotion);
+  updateMotion();
   video.addEventListener('error', () => { motion.hidden = true; });
   hero.append(video);
   motion.hidden = false;
-  video.play().catch(() => { motion.textContent = 'Přehrát video na pozadí'; });
+  video.play().catch(updateMotion);
 }
 
 syncHero();

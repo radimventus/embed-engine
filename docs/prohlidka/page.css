@@ -8,7 +8,20 @@
 }
 .hero-scroll { left: var(--conis-menu-gutter); }
 .hero-note { right: var(--conis-menu-gutter); }
-.hero-motion { position: absolute; z-index: 3; right: 24px; bottom: 55px; }
+.hero-motion {
+  position: absolute;
+  z-index: 3;
+  right: var(--conis-menu-gutter);
+  bottom: 60px;
+  min-height: 44px;
+  padding: 8px 14px;
+  color: #fff;
+  background: #00193066;
+  border: 1px solid #ffffff85;
+  border-radius: 3px;
+  font-size: 15px;
+}
+.hero-motion:hover { background: #001930; }
 .hero-motion[hidden] { display: none; }
 .result-visual:is(a, button) { display: block; width: 100%; padding: 0; border: 0; cursor: pointer; text-align: left; }
 .result-visual .stamp { pointer-events: none; }
@@ -155,14 +168,137 @@ body:has(.media-dialog[open]) { overflow: hidden; }
   .demo-stage, .demo-stage img { height: 492.8px; min-height: 492.8px; }
 }
 @media (max-width: 600px) {
-  .hero-motion { right: 12px; bottom: 15px; }
-  .hero-inner { padding-top: 138px; }
-  .hero-heading { overflow-wrap: anywhere; }
-  .stage-logo small { display: none; }
-  .stage-pill { padding: 6px 9px; }
-  .demo-caption small, .demo-after, .contact-form p, .form-submit small { font-size: 19.2px; }
+  body { font-size: 16px; }
+  .hero-inner, .wrap {
+    width: calc(100% - 2 * max(16px, var(--conis-menu-gutter)));
+  }
+  .hero { min-height: auto; }
+  .hero-media, .hero-overlay {
+    inset: 0 0 auto;
+    height: clamp(270px, 71vw, 390px);
+  }
+  .hero-media {
+    background-image: url("./assets/hero-capcut-1218-mobile.webp");
+    background-position: 58% center;
+  }
+  .hero-media video { object-position: 58% center; }
+  .hero-overlay {
+    background: linear-gradient(180deg, #0b243cb0, transparent 35%, transparent 62%, var(--navy));
+  }
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    padding-top: clamp(218px, 60vw, 330px);
+    padding-bottom: 36px;
+  }
+  .hero h1.hero-heading {
+    font-size: clamp(29px, 8.3vw, 45px) !important;
+    margin-bottom: 14px !important;
+  }
+  .hero-heading .headline-sub { font-size: .73em; margin-top: 5px; }
+  .hero .eyebrow {
+    order: -1;
+    margin: 0 0 12px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .hero .eyebrow::before { display: none; }
+  .hero-lede { font-size: 16px; line-height: 1.55; margin-bottom: 18px; }
+  .hero .actions .btn { min-height: 48px; padding: 10px 16px; }
+  .hero .hero-contact, .hero-scroll { display: none; }
+  .hero-motion {
+    top: 112px;
+    right: max(16px, var(--conis-menu-gutter));
+    bottom: auto;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .hero-motion span { display: none; }
+  .hero-motion::before {
+    content: "";
+    width: 12px;
+    height: 14px;
+    border-inline: 3px solid currentColor;
+  }
+  .hero-motion[data-paused="true"]::before {
+    width: 0;
+    height: 0;
+    border: 7px solid transparent;
+    border-left: 11px solid currentColor;
+    transform: translateX(4px);
+  }
+  body .conis-header.topbar .conis-action {
+    min-height: 44px;
+    padding-inline: 6px;
+    color: var(--header-gold);
+    background: transparent;
+    border-color: transparent;
+  }
+  body .conis-header.topbar .conis-action:is(:hover, :focus-visible) {
+    color: #fff;
+    background: transparent;
+  }
+  .section { padding-block: 48px; }
+  .section h2 { font-size: clamp(29px, 7.5vw, 42px); }
+  .section-intro { margin-bottom: 22px; }
+  .section-intro .side { margin: 12px 0 0; line-height: 1.55; }
+  .kicker, .step .num { font-size: 13px; margin-bottom: 10px; }
+  .demo-stage, .demo-stage img { height: auto; min-height: 0; }
+  .demo-stage img { aspect-ratio: 4 / 3; }
+  .demo-top, .demo-caption small, .demo-after .note { display: none; }
+  .demo-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .demo-caption strong { font-size: 16px; }
+  .demo-launch { min-height: 44px; padding: 8px 12px; font-size: 15px; }
+  .demo-bottom .control-box { margin-top: 0; }
+  .demo-stage::after { background: linear-gradient(0deg, #0b243cf2, transparent 64%); }
+  .demo-after { font-size: 15px; line-height: 1.55; }
+  .result-grid { gap: 16px; margin-top: 18px; }
+  .result-visual { height: auto; aspect-ratio: 16 / 9; }
+  .result-visual .stamp { inset: 10px auto auto 10px; padding: 5px 8px; font-size: 11px; }
+  .result-card:hover img { transform: none; }
+  .result-body { padding: 14px 16px 18px; }
+  .result-body h3, .step h3, .contact-form h3 { font-size: 22px; }
+  .design-grid, .system-wrap, .contact-wrap { gap: 24px; }
+  .design-visual, .design-visual img { height: auto; }
+  .design-visual img { aspect-ratio: 16 / 9; }
+  .design-caption { bottom: 8px; left: 8px; padding: 6px 8px; font-size: 11px; }
+  .design .small-rule, .design .metric-row { display: none; }
+  .steps { gap: 18px; margin-top: 24px; }
+  .step { padding-top: 13px; }
+  .step h3 { margin-bottom: 7px; }
+  .step p { margin-bottom: 0; }
+  .system-benefits { gap: 8px; margin-top: 20px; }
+  .system-benefits div { padding-top: 8px; font-size: 16px; }
+  .system-preview { min-height: 0; padding: 10px; }
+  .sysfoot { margin: 10px 4px 4px; font-size: 14px; line-height: 1.5; }
+  .system-cta { margin-top: 14px; }
+  .contact-list, .contact-list b { font-size: 16px; }
+  .contact-list { margin-top: 18px; }
+  .contact-form { padding: 16px; }
+  .contact-form p { font-size: 15px; margin-bottom: 16px; }
+  .field { margin-bottom: 13px; gap: 5px; }
+  .field label { font-size: 15px; }
+  .field input, .field textarea { min-height: 46px; padding: 10px 12px; font-size: 16px; }
+  .field textarea { min-height: 88px; }
+  .form-submit .btn { width: 100%; min-height: 48px; padding: 10px; gap: 8px; }
+  .form-submit small { max-width: none; font-size: 14px; }
+  .contact-form #status:empty { min-height: 0; margin: 0; }
+  .footer { padding-block: 28px; }
+  .footer-links { flex-wrap: wrap; gap: 4px 16px; margin: 12px 0; }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
   .dialog-bar { flex-wrap: wrap; padding-left: 8px; }
-  .demo-stage, .demo-stage img { height: 425.6px; min-height: 425.6px; }
+  .dialog-bar h2 { font-size: 1rem; }
+  .dialog-bar .image-close { width: 44px; height: 44px; }
+  .gallery-photo { height: min(74dvh, 85vw); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
