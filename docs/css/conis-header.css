@@ -9,11 +9,16 @@
   color: var(--header-ink);
 }
 
-.conis-header.topbar {
-  --header-ink: #fff;
+.conis-header:is(.topbar, .system-header) {
+  position: absolute;
+  inset: 0 0 auto;
   height: auto;
   min-height: 74px;
   padding: 0;
+}
+
+.conis-header.topbar {
+  --header-ink: #fff;
   color: var(--header-ink);
 }
 
@@ -122,8 +127,9 @@
   border: 1px solid #001930;
   border-radius: 3px;
 }
-.conis-header.topbar .conis-action { background: transparent; color: var(--header-gold); border-color: var(--header-gold); }
 .conis-header .conis-action:is(:hover, :focus-visible) { background: var(--header-gold); border-color: var(--header-gold); color: #001930; }
+.conis-header.topbar .conis-action { background: var(--header-gold); border-color: var(--header-gold); color: #001930; }
+.conis-header.topbar .conis-action:is(:hover, :focus-visible) { background: #fff; border-color: #fff; }
 .conis-header :is(a, button):focus-visible { outline: 2px solid #a87d38; outline-offset: 2px; }
 
 @media (max-width: 860px) {
