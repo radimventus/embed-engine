@@ -43,6 +43,7 @@
 
 .conis-nav { gap: clamp(8px, 2vw, 28px); }
 .conis-nav-group { position: relative; }
+.conis-nav-link,
 .conis-nav-toggle,
 .conis-action {
   color: var(--header-ink);
@@ -54,6 +55,12 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
+.conis-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .conis-nav-toggle[aria-current="page"] { box-shadow: inset 0 -2px var(--header-gold); }
 
 .conis-nav-toggle {
@@ -144,5 +151,5 @@
 @media (max-width: 390px) {
   .conis-header .logo, .conis-header:not(.topbar) .logo { font-size: 19px; letter-spacing: .22em; }
   .conis-action { font-size: .7rem; }
-  .conis-nav-toggle { font-size: clamp(.58rem, 2.85vw, .73rem); letter-spacing: 0; }
+  .conis-nav-link, .conis-nav-toggle { font-size: clamp(.58rem, 2.85vw, .73rem); letter-spacing: 0; }
 }

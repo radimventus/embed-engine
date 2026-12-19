@@ -1,40 +1,31 @@
 const navigation = document.querySelector('.conis-nav');
-const toggles = [...navigation.querySelectorAll('.conis-nav-toggle')];
+const toggle = navigation.querySelector('.conis-nav-toggle');
+const panel = document.getElementById(toggle.getAttribute('aria-controls'));
 
-function setExpanded(toggle, expanded) {
+function setExpanded(expanded) {
   toggle.setAttribute('aria-expanded', expanded);
-  document.getElementById(toggle.getAttribute('aria-controls')).hidden = !expanded;
+  panel.hidden = !expanded;
 }
 
-function closeMenus() {
-  toggles.forEach(toggle => setExpanded(toggle, false));
-}
+toggle.addEventListener('click', () => setExpanded(panel.hidden));
 
-for (const toggle of toggles) {
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'false';
-    closeMenus();
-    if (open) setExpanded(toggle, true);
-  });
-}
-
-navigation.addEventListener('click', event => {
-  const section = event.target.closest('.conis-nav-panel a');
-  if (section) closeMenus();
+panel.addEventListener('click', event => {
+  if (event.target.closest('a')) {
+    toggle.focus({ preventScroll: true });
+    setExpanded(false);
+  }
 });
 
 document.addEventListener('click', event => {
-  if (!navigation.contains(event.target)) closeMenus();
+  if (!navigation.contains(event.target)) setExpanded(false);
 });
 
 navigation.addEventListener('focusout', event => {
-  if (!navigation.contains(event.relatedTarget)) closeMenus();
+  if (!navigation.contains(event.relatedTarget)) setExpanded(false);
 });
 
 navigation.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
-  const open = toggles.find(toggle => toggle.getAttribute('aria-expanded') === 'true');
-  if (!open) return;
-  closeMenus();
-  open.focus();
+  if (event.key !== 'Escape' || panel.hidden) return;
+  setExpanded(false);
+  toggle.focus();
 });
