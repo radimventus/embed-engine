@@ -1,3 +1,8 @@
+:root {
+  --conis-menu-max-width: 1280px;
+  --conis-menu-gutter: max(3%, calc((100% - var(--conis-menu-max-width)) / 2));
+}
+
 .conis-header {
   --header-ink: #001930;
   --header-gold: #d8b77e;
@@ -13,7 +18,7 @@
 }
 
 .conis-header-inner {
-  width: min(94%, 1280px);
+  width: calc(100% - 2 * var(--conis-menu-gutter));
   margin-inline: auto;
   min-height: 74px;
   display: grid;
