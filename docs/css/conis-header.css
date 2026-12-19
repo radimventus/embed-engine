@@ -23,6 +23,11 @@
 }
 
 .conis-header .logo { justify-self: start; }
+.conis-header:not(.topbar) .logo {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: .34em;
+}
 
 .conis-nav,
 .conis-nav-group,
@@ -33,7 +38,7 @@
 
 .conis-nav { gap: clamp(8px, 2vw, 28px); }
 .conis-nav-group { position: relative; }
-.conis-nav-page,
+.conis-nav-toggle,
 .conis-action {
   color: var(--header-ink);
   font-size: clamp(.75rem, 1.25vw, 1rem);
@@ -44,16 +49,15 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
-.conis-nav-page { padding-block: 12px; }
-.conis-nav-page[aria-current="page"] { box-shadow: inset 0 -2px var(--header-gold); }
+.conis-nav-toggle[aria-current="page"] { box-shadow: inset 0 -2px var(--header-gold); }
 
 .conis-nav-toggle {
-  display: grid;
-  place-items: center;
-  color: var(--header-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   background: transparent;
   border: 0;
-  width: 32px;
+  font-family: inherit;
   min-height: 44px;
   padding: 0;
   cursor: pointer;
@@ -124,7 +128,7 @@
   }
   .conis-nav-group { position: static; }
   .conis-nav-panel { min-width: 172px; }
-  .conis-nav-toggle { width: clamp(19px, 6vw, 30px); }
+  .conis-nav-toggle { gap: clamp(5px, 1.4vw, 10px); }
   .conis-nav-group:nth-child(2) .conis-nav-panel {
     inset-inline-start: 50%;
     transform: translateX(-50%);
@@ -133,8 +137,7 @@
 }
 
 @media (max-width: 390px) {
-  .conis-header .logo { font-size: 19px; letter-spacing: .22em; }
+  .conis-header .logo, .conis-header:not(.topbar) .logo { font-size: 19px; letter-spacing: .22em; }
   .conis-action { font-size: .7rem; }
-  .conis-nav-page { font-size: clamp(.58rem, 2.85vw, .73rem); letter-spacing: 0; }
-  .conis-nav-toggle { width: 20px; }
+  .conis-nav-toggle { font-size: clamp(.58rem, 2.85vw, .73rem); letter-spacing: 0; }
 }

@@ -62,12 +62,18 @@
 .system-cta:hover, .system-cta:focus-visible { background: var(--gold); color: var(--navy); }
 .system-cta:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
 @media (min-width: 901px) {
-  .design-grid { grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); gap: clamp(36px, 4vw, 60px); }
-  .design-heading-line { white-space: nowrap; }
-  .system-wrap, .contact-wrap {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-    gap: clamp(36px, 5.5vw, 75px);
+  .hero-inner, .wrap {
+    width: min(1520px, 92%);
+    max-width: none;
+    padding-inline: 0;
   }
+  .hero-scroll { left: max(4%, calc((100% - 1520px) / 2)); }
+  .hero-note { right: max(4%, calc((100% - 1520px) / 2)); }
+  .design-grid, .system-wrap, .contact-wrap {
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    gap: clamp(36px, 4vw, 60px);
+  }
+  .design-heading-line { white-space: nowrap; }
 }
 @font-face { font-family: Inter; src: url("../partner/assets/Inter-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Inter; src: url("../partner/assets/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
