@@ -3,8 +3,7 @@
 .btn { font-size: 17.6px; }
 .btn, .demo-launch, .system-cta, .hero-motion, .tour-fallback,
 .conis-header.topbar :is(.conis-action, .conis-nav-link, .conis-nav-toggle, .conis-nav-panel a) {
-  font-variant-caps: small-caps;
-  text-transform: none;
+  text-transform: uppercase;
 }
 .conis-header.topbar :is(.conis-action, .conis-nav-link, .conis-nav-toggle) {
   font-size: clamp(calc(.75rem + 2px), calc(1.25vw + 2px), calc(1rem + 2px));
