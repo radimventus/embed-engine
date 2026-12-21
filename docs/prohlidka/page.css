@@ -1,4 +1,4 @@
-.hero-media { background: #16222b url("./assets/hero-capcut-1218.webp") center / cover no-repeat; }
+.hero-media { background: #16222b url("./assets/hero-capcut-1218-v2.webp") center / cover no-repeat; }
 .btn { font-size: 15.6px; }
 .hero-media video { display: block; height: 100%; width: 100%; object-fit: cover; }
 .hero-inner, .wrap {
@@ -178,7 +178,7 @@ body:has(.media-dialog[open]) { overflow: hidden; }
     height: clamp(270px, 71vw, 390px);
   }
   .hero-media {
-    background-image: url("./assets/hero-capcut-1218-mobile.webp");
+    background-image: url("./assets/hero-capcut-1218-v2-mobile.webp");
     background-position: 58% center;
   }
   .hero-media video { object-position: 58% center; }
