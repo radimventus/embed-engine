@@ -1,5 +1,11 @@
 .hero-media { background: #16222b url("./assets/hero-capcut-1218-v2.webp") center / cover no-repeat; }
+:root { --control-radius: 10px; }
 .btn { font-size: 15.6px; }
+.btn, .conis-header.topbar :is(.conis-action, .conis-nav-panel, .conis-nav-panel a),
+.stage-pill, .result-visual .stamp, .design-caption, .demo-stage,
+.control-box button, .system-preview .image-preview, .system-preview .system-capture {
+  border-radius: var(--control-radius);
+}
 .hero-media video { display: block; height: 100%; width: 100%; object-fit: cover; }
 .hero-inner, .wrap {
   width: calc(100% - 2 * var(--conis-menu-gutter));
@@ -18,7 +24,7 @@
   color: #fff;
   background: #00193066;
   border: 1px solid #ffffff85;
-  border-radius: 3px;
+  border-radius: var(--control-radius);
   font-size: 15px;
 }
 .hero-motion:hover { background: #001930; }
@@ -43,7 +49,7 @@
   min-height: 50px;
   padding: 13.2px 18px;
   border: 1px solid #d8b77e;
-  border-radius: 3px;
+  border-radius: var(--control-radius);
   background: #d8b77e;
   color: #001930;
   font-size: 17.28px;
@@ -60,20 +66,32 @@
 .image-preview { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
 .image-preview:focus-visible { outline: 3px solid #d8b77e; outline-offset: 4px; }
 .design-visual img { display: block; object-position: 70% center; }
-.system-preview .system-capture { display: block; width: 100%; height: auto; border-radius: 4px; }
+.system-preview .system-capture { display: block; width: 100%; height: auto; }
 .system-cta {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   margin-top: 20px;
   padding: 10px 16px;
-  border-radius: 3px;
-  background: var(--navy);
+  border-radius: var(--control-radius);
+  background: var(--navy2);
   color: white;
   font-size: 15px;
   font-weight: 600;
 }
-.system-cta:hover, .system-cta:focus-visible { background: var(--gold); color: var(--navy); }
+.system-cta:hover, .contact-form .form-submit .btn { background: var(--navy2); border-color: var(--navy2); }
+.contact-form .form-submit .btn:is(:hover, :focus-visible) {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+.system-cta:focus-visible { background: var(--gold); color: var(--navy); }
+.contact-form .form-submit .btn { background: var(--navy2); border-color: var(--navy2); }
+.contact-form .form-submit .btn:is(:hover, :focus-visible) {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
 .system-cta:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
 @media (min-width: 901px) {
   .design-grid, .system-wrap, .contact-wrap {
@@ -81,6 +99,11 @@
     gap: clamp(36px, 4vw, 60px);
   }
   .design-heading-line { white-space: nowrap; }
+  .system-benefits .system-benefit-reply {
+    font-size: clamp(13px, calc(2vw - 5px), 18px);
+    white-space: nowrap;
+  }
+  .system-benefit-reply span { margin-right: 6px; }
 }
 @font-face { font-family: Inter; src: url("../partner/assets/Inter-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Inter; src: url("../partner/assets/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
@@ -112,7 +135,7 @@ body { font: 20px/1.65 Inter, sans-serif; }
 .media-dialog::backdrop { background: #061423da; }
 .dialog-bar { position: relative; min-height: 56px; padding: .35rem 66px .35rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: .45rem; }
 .dialog-bar h2 { font-size: 1.1rem; margin: 0; }
-.dialog-bar a, .dialog-bar button { color: white; background: transparent; border: 1px solid currentColor; padding: .5rem .75rem; border-radius: 4px; cursor: pointer; }
+.dialog-bar a, .dialog-bar button { color: white; background: transparent; border: 1px solid currentColor; padding: .5rem .75rem; border-radius: var(--control-radius); cursor: pointer; }
 .dialog-bar .image-close {
   position: absolute;
   right: 10px;
@@ -124,8 +147,8 @@ body { font: 20px/1.65 Inter, sans-serif; }
   border-radius: 50%;
   background: rgb(0 0 0 / 40%);
   color: white;
-  font-size: 32px;
-  line-height: 1;
+  display: grid;
+  place-items: center;
 }
 .image-close:hover { background: rgb(0 0 0 / 70%); }
 .image-close:focus-visible { outline: 3px solid white; outline-offset: 2px; }
