@@ -214,6 +214,9 @@ body:has(.media-dialog[open]) { overflow: hidden; }
   }
   .conis-header.topbar .conis-action { font-size: calc(.7rem + 1.5px); }
 }
+@media (min-width: 601px) and (max-width: 900px) {
+  .demo-stage .demo-bottom { display: flex; }
+}
 @media (max-width: 600px) {
   body { font-size: 16px; }
   .hero-inner, .wrap {
@@ -301,7 +304,7 @@ body:has(.media-dialog[open]) { overflow: hidden; }
   .section-intro .side { margin: 12px 0 0; line-height: 1.55; }
   .kicker, .step .num { font-size: 13px; margin-bottom: 10px; }
   .demo-stage, .demo-stage #stageImg { height: auto; min-height: 0; }
-  .demo-stage #stageImg { aspect-ratio: 4 / 3; }
+  .demo-stage #stageImg { aspect-ratio: 4 / 3; min-height: 300px; }
   .demo-top, .demo-caption small, .demo-after .note { display: none; }
   .demo-bottom {
     display: flex;
