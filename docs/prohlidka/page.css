@@ -1,4 +1,4 @@
-.hero-media { background: var(--navy) url("./assets/hero-capcut-1218-v4.webp") center / contain no-repeat; }
+.hero-media { background: var(--navy) url("./assets/hero-capcut-1218-v4.webp") center / 100% auto no-repeat; }
 :root { --control-radius: 10px; }
 .btn { font-size: 17.6px; }
 .btn, .demo-launch, .system-cta, .hero-motion, .tour-fallback,
@@ -16,7 +16,15 @@
 .control-box button, .system-preview .image-preview, .system-preview .system-capture {
   border-radius: var(--control-radius);
 }
-.hero-media video { display: block; height: 100%; width: 100%; object-fit: contain; }
+.hero-media { overflow: hidden; }
+.hero-media video {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: auto;
+  transform: translateY(-50%);
+}
 .hero-inner, .wrap {
   width: calc(100% - 2 * var(--conis-menu-gutter));
   max-width: none;
