@@ -12,6 +12,8 @@ const compactHero = window.matchMedia('(max-width: 600px)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let video;
 let resumeHero = false;
+let suspendedHero;
+const touchTour = window.matchMedia('(pointer: coarse)');
 
 function syncHero() {
   if (reducedMotion.matches) {
@@ -127,10 +129,23 @@ for (const trigger of document.querySelectorAll('[data-popup]')) {
     }
     resumeHero = Boolean(video && !video.paused);
     video?.pause();
+    // A paused video can still retain its decoder while WebGL is running.
+    if (kind === 'tour' && touchTour.matches && video) {
+      suspendedHero = { element: video, src: video.src, time: video.currentTime };
+      video.removeAttribute('src');
+      video.load();
+    }
     dialog.showModal();
   });
 }
 dialog.addEventListener('close', () => {
   dialogBody.replaceChildren();
+  if (suspendedHero) {
+    if (video === suspendedHero.element) {
+      video.src = suspendedHero.src;
+      video.currentTime = suspendedHero.time;
+    }
+    suspendedHero = undefined;
+  }
   if (resumeHero) video?.play().catch(() => {});
 });
