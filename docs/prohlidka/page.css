@@ -1,4 +1,4 @@
-.hero-media { background: #16222b url("./assets/hero-capcut-1218-v3.webp") center / cover no-repeat; }
+.hero-media { background: var(--navy) url("./assets/hero-capcut-1218-v4.webp") center / contain no-repeat; }
 :root { --control-radius: 10px; }
 .btn { font-size: 17.6px; }
 .btn, .demo-launch, .system-cta, .hero-motion, .tour-fallback,
@@ -16,7 +16,7 @@
 .control-box button, .system-preview .image-preview, .system-preview .system-capture {
   border-radius: var(--control-radius);
 }
-.hero-media video { display: block; height: 100%; width: 100%; object-fit: cover; }
+.hero-media video { display: block; height: 100%; width: 100%; object-fit: contain; }
 .hero-inner, .wrap {
   width: calc(100% - 2 * var(--conis-menu-gutter));
   max-width: none;
@@ -211,12 +211,18 @@ body:has(.media-dialog[open]) { overflow: hidden; }
     height: clamp(270px, 71vw, 390px);
   }
   .hero-media {
-    background-image: url("./assets/hero-capcut-1218-v3-mobile.webp");
-    background-position: 58% center;
+    background-image: url("./assets/hero-capcut-1218-v4-mobile.webp");
+    background-position: center;
   }
-  .hero-media video { object-position: 58% center; }
   .hero-overlay {
-    background: linear-gradient(180deg, rgb(11 36 60 / 79.4%), transparent 35%, transparent 62%, var(--navy));
+    background: linear-gradient(180deg, transparent 62%, var(--navy));
+  }
+  .hero-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 65%;
+    background: linear-gradient(90deg, rgb(11 36 60 / 71.5%), rgb(11 36 60 / 87.3%));
+    mask-image: linear-gradient(#000, transparent);
   }
   .hero-inner {
     display: flex;
