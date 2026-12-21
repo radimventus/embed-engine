@@ -1,6 +1,17 @@
 .hero-media { background: #16222b url("./assets/hero-capcut-1218-v2.webp") center / cover no-repeat; }
 :root { --control-radius: 10px; }
-.btn { font-size: 15.6px; }
+.btn { font-size: 17.6px; }
+.btn, .demo-launch, .system-cta, .hero-motion, .tour-fallback,
+.conis-header.topbar :is(.conis-action, .conis-nav-link, .conis-nav-toggle, .conis-nav-panel a) {
+  font-variant-caps: small-caps;
+  text-transform: none;
+}
+.conis-header.topbar :is(.conis-action, .conis-nav-link, .conis-nav-toggle) {
+  font-size: clamp(calc(.75rem + 2px), calc(1.25vw + 2px), calc(1rem + 2px));
+}
+.conis-header.topbar .conis-nav-panel a, .dialog-bar .tour-fallback {
+  font-size: calc(.9rem + 2px);
+}
 .btn, .conis-header.topbar :is(.conis-action, .conis-nav-panel, .conis-nav-panel a),
 .stage-pill, .result-visual .stamp, .design-caption, .demo-stage,
 .control-box button, .system-preview .image-preview, .system-preview .system-capture {
@@ -25,7 +36,7 @@
   background: #00193066;
   border: 1px solid #ffffff85;
   border-radius: var(--control-radius);
-  font-size: 15px;
+  font-size: 17px;
 }
 .hero-motion:hover { background: #001930; }
 .hero-motion[hidden] { display: none; }
@@ -52,7 +63,7 @@
   border-radius: var(--control-radius);
   background: #d8b77e;
   color: #001930;
-  font-size: 17.28px;
+  font-size: 19.28px;
   font-weight: 600;
 }
 .demo-stage:hover .demo-launch, .demo-stage:focus-visible .demo-launch { background: white; border-color: white; }
@@ -76,18 +87,11 @@
   border-radius: var(--control-radius);
   background: var(--navy2);
   color: white;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
 }
-.system-cta:hover, .contact-form .form-submit .btn { background: var(--navy2); border-color: var(--navy2); }
-.contact-form .form-submit .btn:is(:hover, :focus-visible) {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--navy);
-}
-.system-cta:focus-visible { background: var(--gold); color: var(--navy); }
 .contact-form .form-submit .btn { background: var(--navy2); border-color: var(--navy2); }
-.contact-form .form-submit .btn:is(:hover, :focus-visible) {
+.system-cta:is(:hover, :focus-visible), .contact-form .form-submit .btn:is(:hover, :focus-visible) {
   background: var(--gold);
   border-color: var(--gold);
   color: var(--navy);
@@ -99,6 +103,7 @@
     gap: clamp(36px, 4vw, 60px);
   }
   .design-heading-line { white-space: nowrap; }
+  .step:last-child h3 { font-size: clamp(22px, 2.15vw, 32px); }
   .system-benefits .system-benefit-reply {
     font-size: clamp(13px, calc(2vw - 5px), 18px);
     white-space: nowrap;
@@ -190,6 +195,12 @@ body:has(.media-dialog[open]) { overflow: hidden; }
   .section h2 { font-size: clamp(33px, 7.8vw, 46px); }
   .demo-stage, .demo-stage img { height: 492.8px; min-height: 492.8px; }
 }
+@media (max-width: 390px) {
+  .conis-header.topbar :is(.conis-nav-link, .conis-nav-toggle) {
+    font-size: clamp(calc(.58rem + 1.5px), calc(2.85vw + 1.5px), calc(.73rem + 1.5px));
+  }
+  .conis-header.topbar .conis-action { font-size: calc(.7rem + 1.5px); }
+}
 @media (max-width: 600px) {
   body { font-size: 16px; }
   .hero-inner, .wrap {
@@ -280,7 +291,7 @@ body:has(.media-dialog[open]) { overflow: hidden; }
     gap: 7px;
   }
   .demo-caption strong { font-size: 16px; }
-  .demo-launch { min-height: 44px; padding: 8px 12px; font-size: 15px; }
+  .demo-launch { min-height: 44px; padding: 8px 12px; font-size: 17px; }
   .demo-bottom .control-box { margin-top: 0; }
   .demo-stage::after { background: linear-gradient(0deg, #0b243cf2, transparent 64%); }
   .demo-after { font-size: 15px; line-height: 1.55; }
@@ -312,7 +323,7 @@ body:has(.media-dialog[open]) { overflow: hidden; }
   .field label { font-size: 15px; }
   .field input, .field textarea { min-height: 46px; padding: 10px 12px; font-size: 16px; }
   .field textarea { min-height: 88px; }
-  .form-submit .btn { width: 100%; min-height: 48px; padding: 10px; gap: 8px; }
+  .form-submit .btn { width: 100%; text-wrap: balance; min-height: 48px; padding: 10px; gap: 8px; }
   .form-submit small { max-width: none; font-size: 14px; }
   .contact-form #status:empty { min-height: 0; margin: 0; }
   .footer { padding-block: 28px; }
