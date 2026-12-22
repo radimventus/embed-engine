@@ -246,10 +246,14 @@ body:has(.media-dialog[open]) { overflow: hidden; }
   .hero-inner, .wrap {
     width: calc(100% - 2 * max(16px, var(--conis-menu-gutter)));
   }
-  .hero { min-height: auto; }
+  .hero {
+    --mobile-header-height: 95px;
+    --mobile-video-height: 50vw;
+    min-height: auto;
+  }
   .hero-media, .hero-overlay {
-    inset: 0 0 auto;
-    height: clamp(270px, 71vw, 390px);
+    inset: var(--mobile-header-height) 0 auto;
+    height: var(--mobile-video-height);
   }
   .hero-media {
     background-image: url("./assets/hero-capcut-1218-v4-mobile.webp");
@@ -268,7 +272,7 @@ body:has(.media-dialog[open]) { overflow: hidden; }
   .hero-inner {
     display: flex;
     flex-direction: column;
-    padding-top: clamp(218px, 60vw, 330px);
+    padding-top: calc(var(--mobile-header-height) + var(--mobile-video-height) + 10px);
     padding-bottom: 36px;
   }
   .hero h1.hero-heading {
@@ -287,7 +291,7 @@ body:has(.media-dialog[open]) { overflow: hidden; }
   .hero .actions .btn { min-height: 48px; padding: 10px 16px; }
   .hero .hero-contact, .hero-scroll { display: none; }
   .hero-motion {
-    top: 112px;
+    top: calc(var(--mobile-header-height) + 12px);
     right: max(16px, var(--conis-menu-gutter));
     bottom: auto;
     display: grid;
