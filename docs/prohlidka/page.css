@@ -91,7 +91,7 @@
   filter: drop-shadow(0 0 6px rgb(0 25 48 / 85%))
           drop-shadow(0 0 20px rgb(0 25 48 / 72%));
 }
-.demo-stage:focus-visible { outline: 3px solid #c3a04c; outline-offset: 4px; }
+.demo-stage:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 4px; }
 .demo-launch {
   display: inline-flex;
   align-items: center;
@@ -115,8 +115,7 @@
 .image-preview { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
 .image-preview:focus-visible { outline: 3px solid #d8b77e; outline-offset: 4px; }
 .design-visual img { display: block; object-position: 70% center; }
-/* Match the gold used on navy in CONIS Partner. */
-.design :is(.kicker, .metric-row strong) { color: #c3a04c; }
+.design :is(.kicker, .metric-row strong) { color: var(--gold-light); }
 .design .metric-row strong { font-size: clamp(20px, 2.45vw, 30px); }
 .system-preview .system-capture { display: block; width: 100%; height: auto; }
 .system-cta {
