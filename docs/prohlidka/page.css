@@ -5,11 +5,15 @@
 .conis-header.topbar :is(.conis-action, .conis-nav-link, .conis-nav-toggle, .conis-nav-panel a) {
   text-transform: uppercase;
 }
-.conis-header.topbar :is(.conis-action, .conis-nav-link, .conis-nav-toggle) {
+.conis-header.topbar .conis-action {
   font-size: clamp(calc(.75rem + 2px), calc(1.25vw + 2px), calc(1rem + 2px));
 }
-.conis-header.topbar .conis-nav-panel a, .dialog-bar .tour-fallback {
-  font-size: calc(.9rem + 2px);
+.dialog-bar .tour-fallback { font-size: calc(.9rem + 2px); }
+@media (min-width: 861px) {
+  .conis-header.topbar :is(.conis-nav-link, .conis-nav-toggle) {
+    font-size: clamp(calc(.75rem + 2px), calc(1.25vw + 2px), calc(1rem + 2px));
+  }
+  .conis-header.topbar .conis-nav-panel a { font-size: calc(.9rem + 2px); }
 }
 .btn, .conis-header.topbar :is(.conis-action, .conis-nav-panel, .conis-nav-panel a),
 .stage-pill, .result-visual .stamp, .design-caption, .demo-stage,
@@ -233,9 +237,6 @@ body:has(.media-dialog[open]) { overflow: hidden; }
   .demo-stage, .demo-stage #stageImg { height: 492.8px; min-height: 492.8px; }
 }
 @media (max-width: 390px) {
-  .conis-header.topbar :is(.conis-nav-link, .conis-nav-toggle) {
-    font-size: clamp(calc(.58rem + 1.5px), calc(2.85vw + 1.5px), calc(.73rem + 1.5px));
-  }
   .conis-header.topbar .conis-action { font-size: calc(.7rem + 1.5px); }
 }
 @media (min-width: 601px) and (max-width: 900px) {
@@ -315,16 +316,9 @@ body:has(.media-dialog[open]) { overflow: hidden; }
     border-left: 11px solid currentColor;
     transform: translateX(4px);
   }
-  body .conis-header.topbar .conis-action {
+  .conis-header.topbar .conis-action {
     min-height: 44px;
-    padding-inline: 6px;
-    color: var(--header-gold);
-    background: transparent;
-    border-color: transparent;
-  }
-  body .conis-header.topbar .conis-action:is(:hover, :focus-visible) {
-    color: #fff;
-    background: transparent;
+    padding-inline: 10px;
   }
   .section { padding-block: 48px; }
   .section h2 { font-size: clamp(29px, 7.5vw, 42px); }
