@@ -27,7 +27,7 @@ function syncHero() {
   video.muted = true;
   video.loop = true;
   video.playsInline = true;
-  video.src = compactHero.matches ? './assets/hero-capcut-1218-v5-mobile.mp4' : './assets/hero-capcut-1218-v5.mp4';
+  video.src = compactHero.matches ? './assets/hero-conis-prohlidka-mobile.mp4' : './assets/hero-conis-prohlidka.mp4';
   function updateMotion(event) {
     const paused = event?.currentTarget?.paused ?? video?.paused ?? true;
     motion.dataset.paused = String(paused);

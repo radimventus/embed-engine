@@ -1,4 +1,4 @@
-.hero-media { background: var(--navy) url("./assets/hero-capcut-1218-v5.webp") center / 100% auto no-repeat; }
+.hero-media { background: var(--navy) url("./assets/hero-conis-prohlidka.webp") center / 100% auto no-repeat; }
 :root { --control-radius: 10px; }
 .btn { font-size: 17.6px; }
 .btn, .demo-launch, .system-cta, .hero-motion, .tour-fallback,
@@ -256,7 +256,7 @@ body:has(.media-dialog[open]) { overflow: hidden; }
     height: var(--mobile-video-height);
   }
   .hero-media {
-    background-image: url("./assets/hero-capcut-1218-v5-mobile.webp");
+    background-image: url("./assets/hero-conis-prohlidka-mobile.webp");
     background-position: center;
   }
   .hero-overlay {
